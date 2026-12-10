@@ -416,6 +416,29 @@
     show(0, 1);
   }
 
+  /* Menu page: highlight the category in view and keep it visible in the bar */
+  var cats = document.querySelector('[data-menu-cats]');
+  if (cats) {
+    var catLinks = Array.prototype.slice.call(cats.querySelectorAll('a'));
+    var catSections = catLinks.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+    var activeCat = null;
+    var setCat = function (i) {
+      if (i === activeCat) return;
+      activeCat = i;
+      catLinks.forEach(function (a, j) { a.classList.toggle('is-active', j === i); });
+      var link = catLinks[i], list = cats.querySelector('ul');
+      if (link && list) list.scrollTo({ left: link.offsetLeft - list.clientWidth / 2 + link.offsetWidth / 2, behavior: 'smooth' });
+    };
+    var checkCat = function () {
+      var line = (header ? header.offsetHeight : 0) + cats.offsetHeight + 40;
+      var current = -1;
+      catSections.forEach(function (sec, i) { if (sec && sec.getBoundingClientRect().top <= line) current = i; });
+      setCat(current);
+    };
+    window.addEventListener('scroll', checkCat, { passive: true });
+    checkCat();
+  }
+
   /* Magnetic buttons ------------------------------------------------------- */
   if (finePointer && !reduceMotion) {
     document.querySelectorAll('[data-magnetic]').forEach(function (el) {
