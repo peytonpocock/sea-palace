@@ -385,10 +385,9 @@ address { font-style: normal; }
 .cuisine-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  border-top: 1px solid var(--line);
 }
 .cuisine {
-  padding: clamp(36px, 4vw, 56px) clamp(20px, 3vw, 48px) 0 0;
+  padding: 0 clamp(20px, 3vw, 48px) 0 0;
 }
 .cuisine + .cuisine {
   border-left: 1px solid var(--line);
@@ -470,7 +469,8 @@ address { font-style: normal; }
 
 .menus { position: relative; }
 
-.menu-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.menu-list { list-style: none; margin: 0; padding: 0; }
+.menu-list li:first-child a { padding-top: 0; }
 .menu-list li { border-bottom: 1px solid var(--line); }
 .menu-list a {
   position: relative;
@@ -824,7 +824,8 @@ figure { margin: 0; }
     transition: clip-path 0.8s var(--ease);
   }
   .nav-open .main-nav { clip-path: inset(0 0 0 0); }
-  .nav-open .site-header { color: var(--paper); background: transparent; border-color: transparent; }
+  /* backdrop-filter would trap the fixed menu inside the header bar once it turns solid, so drop it while open */
+  .nav-open .site-header { color: var(--paper); background: transparent; border-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; height: var(--header-h); }
   .nav-open .site-header .brand-logo--light { opacity: 1; }
   .nav-open .site-header .brand-logo--dark { opacity: 0; }
   .main-nav ul { flex-direction: column; gap: 10px; }
@@ -832,7 +833,7 @@ figure { margin: 0; }
 
   .cuisine-grid { grid-template-columns: 1fr; }
   .cuisine { padding-right: 0; padding-bottom: 36px; }
-  .cuisine + .cuisine { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; }
+  .cuisine + .cuisine { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; padding-top: 36px; }
 
   .dish-layout { grid-template-columns: repeat(6, 1fr); }
   .dish--a { grid-column: 1 / -1; }
