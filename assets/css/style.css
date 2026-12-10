@@ -1175,3 +1175,10 @@ figure { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   .snowflake-container { display: none; }
 }
+
+/* Keep the desktop header on one line at in-between widths */
+.main-nav a, .header-cta { white-space: nowrap; }
+@media (max-width: 1240px) {
+  .header-cta-num { display: none; }
+  .main-nav ul { gap: clamp(16px, 2vw, 28px); }
+}
