@@ -1107,13 +1107,13 @@ figure { margin: 0; }
   top: 0;
   left: 0;
   overflow: hidden;
-  opacity: 0.22;
+  opacity: 0.12;
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
   mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
 }
 .dishes, .visit { position: relative; isolation: isolate; }
 .dishes > .wrap, .visit > .wrap { position: relative; z-index: 1; }
-.visit .interactive-wave-lines { color: #f1dcc0; opacity: 0.14; }
+.visit .interactive-wave-lines { color: #f1dcc0; opacity: 0.08; }
 
 /* Hero snowfall (December only) --------------------------------------------- */
 
