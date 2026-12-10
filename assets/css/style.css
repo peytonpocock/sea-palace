@@ -863,7 +863,7 @@ figure { margin: 0; }
   .hero-mist { height: 64%; bottom: 0; }
   .hero-foot { grid-template-columns: 1fr auto; }
   .hero-foot-item--right { display: none; }
-  .accolade { grid-template-columns: 1fr; }
+  .accolade { grid-template-columns: 1fr; justify-items: center; }
   .accolade-rule { display: none; }
   .visit-links { flex-direction: column; gap: 20px; align-items: flex-start; }
   .footer-bottom { flex-direction: column; }
