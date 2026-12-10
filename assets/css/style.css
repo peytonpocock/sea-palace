@@ -1265,7 +1265,7 @@ html, body { overflow-x: clip; }
 .menu-title em { color: var(--lacquer); }
 .menu-head-foot {
   display: grid;
-  grid-template-columns: minmax(0, 46ch) auto;
+  grid-template-columns: minmax(0, 50ch) auto;
   justify-content: space-between;
   align-items: end;
   gap: 40px;
@@ -1569,3 +1569,14 @@ html, body { overflow-x: clip; }
   .set-grid { grid-template-columns: 1fr; }
   .duck-prices .dish-price { font-size: 32px; }
 }
+.menu-lead-note {
+  margin-top: 14px;
+  padding-left: 14px;
+  border-left: 1px solid var(--lacquer);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.menu-lead-note a { color: var(--lacquer); border-bottom: 1px solid rgba(163, 35, 27, 0.35); }
