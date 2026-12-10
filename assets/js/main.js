@@ -432,11 +432,174 @@
     var checkCat = function () {
       var line = (header ? header.offsetHeight : 0) + cats.offsetHeight + 40;
       var current = -1;
-      catSections.forEach(function (sec, i) { if (sec && sec.getBoundingClientRect().top <= line) current = i; });
+      catSections.forEach(function (sec, i) { if (sec && !sec.hidden && sec.getBoundingClientRect().top <= line) current = i; });
       setCat(current);
     };
     window.addEventListener('scroll', checkCat, { passive: true });
     checkCat();
+  }
+
+  /* Menu page: forgiving search that filters dishes as you type --------- */
+  var searchInput = document.querySelector('[data-menu-search]');
+  if (searchInput) {
+    // Words people might use for the same thing. Each group is treated as one.
+    var SYN = [
+      ['prawn', 'prawns', 'shrimp', 'shrimps', 'king prawn'],
+      ['chilli', 'chili', 'chillies', 'spicy', 'hot'],
+      ['szechuan', 'sichuan', 'schezwan', 'szechwan'],
+      ['gaunpow', 'kung po', 'kung pao', 'gong bao', 'kungpo', 'kungpao'],
+      ['wanton', 'wonton', 'won ton', 'wan ton'],
+      ['char siu', 'charsiu', 'bbq pork', 'barbecue pork', 'roast pork'],
+      ['barbecued', 'bbq', 'barbecue'],
+      ['foo yung', 'foo young', 'fu yung', 'omelette', 'omelet'],
+      ['tofu', 'beancurd', 'bean curd'],
+      ['vegetarian', 'veggie', 'vegan', 'meat free', 'plant based'],
+      ['chow mein', 'noodles', 'noodle', 'lo mein'],
+      ['vermicelli', 'rice noodles', 'noodles'],
+      ['ho fun', 'rice noodles', 'noodles'],
+      ['udon', 'noodles'],
+      ['pak choi', 'bok choy', 'pak choy', 'bok choi'],
+      ['beansprouts', 'bean sprouts', 'beansprout'],
+      ['squid', 'calamari'],
+      ['spare ribs', 'ribs', 'rib'],
+      ['scallops', 'scallop'],
+      ['mussels', 'mussel'],
+      ['monkfish', 'fish', 'monk fish'],
+      ['curry', 'curries', 'katsu'],
+      ['satay', 'peanut', 'peanuts'],
+      ['sweetcorn', 'corn'],
+      ['seaweed', 'crispy seaweed'],
+      ['hors d’oeuvres', 'hors doeuvres', 'starter', 'starters', 'platter', 'mixed starter'],
+      ['appetisers', 'appetizers', 'starters', 'starter'],
+      ['fillet steak', 'steak', 'sirloin'],
+      ['beef', 'steak', 'cow'],
+      ['chips', 'fries', 'french fries'],
+      ['rice', 'fried rice'],
+      ['soup', 'broth'],
+      ['duck', 'peking duck', 'aromatic duck'],
+      ['pancake rolls', 'spring rolls', 'egg rolls'],
+      ['ravioli', 'dumplings', 'dumpling', 'gyoza', 'potsticker', 'potstickers'],
+      ['lettuce wraps', 'lettuce wrap', 'lettuce cups'],
+      ['prawn crackers', 'crackers', 'prawn cracker']
+    ];
+    var norm = function (t) {
+      return t.toLowerCase().replace(/[’'`]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+    };
+    SYN = SYN.map(function (g) { return g.map(norm); });
+    var lev = function (a, b) {
+      if (Math.abs(a.length - b.length) > 2) return 3;
+      var prev = [], cur, i, j;
+      for (j = 0; j <= b.length; j++) prev[j] = j;
+      for (i = 1; i <= a.length; i++) {
+        cur = [i];
+        for (j = 1; j <= b.length; j++) {
+          cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        }
+        prev = cur;
+      }
+      return prev[b.length];
+    };
+    // A query word matches a dish word if it starts it, or is a close misspelling of it
+    var wordHit = function (q, words) {
+      var allow = q.length >= 8 ? 2 : q.length >= 5 ? 1 : 0;
+      for (var i = 0; i < words.length; i++) {
+        var w = words[i];
+        if (w.indexOf(q) === 0) return true;
+        if (allow && lev(q, w) <= allow) return true;
+        if (allow && w.length > q.length && lev(q, w.slice(0, q.length)) <= (q.length >= 6 ? 1 : 0)) return true;
+      }
+      return false;
+    };
+    var phraseHit = function (phrase, text, words) {
+      // Phrases must appear as typed, single words may be prefixes or near misses
+      if (phrase.indexOf(' ') !== -1) return (' ' + text + ' ').indexOf(' ' + phrase) !== -1;
+      return wordHit(phrase, words);
+    };
+    // Expand the query into groups of alternatives, one group per idea typed
+    var expand = function (q) {
+      var text = norm(q), groups = [], used = {};
+      SYN.forEach(function (g) {
+        g.forEach(function (term) {
+          if (term.indexOf(' ') !== -1 && (' ' + text + ' ').indexOf(' ' + term + ' ') !== -1) {
+            groups.push(g);
+            term.split(' ').forEach(function (w) { used[w] = true; });
+          }
+        });
+      });
+      var STOP = { and: 1, with: 1, in: 1, the: 1, of: 1, a: 1, or: 1, on: 1, some: 1 };
+      text.split(' ').forEach(function (w) {
+        if (!w || used[w] || STOP[w]) return;
+        var alts = [w];
+        SYN.forEach(function (g) {
+          g.forEach(function (term) {
+            if (term.indexOf(' ') === -1 && (term === w || (w.length >= 5 && lev(w, term) <= 1))) alts = alts.concat(g);
+          });
+        });
+        groups.push(alts);
+      });
+      return groups;
+    };
+
+    var items = Array.prototype.slice.call(document.querySelectorAll('.dish-row, .set-card')).map(function (el) {
+      var sec = el.closest('section');
+      var title = sec ? (sec.querySelector('.menu-sec-title, .display') || {}).textContent || '' : '';
+      var text = norm(el.textContent + ' ' + title + ' ' + (sec ? sec.id.replace(/-/g, ' ') : ''));
+      return { el: el, sec: sec, text: text, words: text.split(' ') };
+    });
+    var sections = Array.prototype.slice.call(document.querySelectorAll('.menu-sec, .set-meals'));
+    var status = document.querySelector('[data-menu-search-status]');
+    var empty = document.querySelector('[data-menu-empty]');
+    var emptyQ = document.querySelector('[data-menu-empty-q]');
+    var clearBtn = document.querySelector('[data-menu-search-clear]');
+    var catA = cats ? Array.prototype.slice.call(cats.querySelectorAll('a')) : [];
+
+    var run = function () {
+      var q = searchInput.value.trim();
+      clearBtn.hidden = !q;
+      var groups = q ? expand(q) : [];
+      var count = 0;
+      items.forEach(function (it) {
+        var ok = !groups.length || groups.every(function (alts) {
+          return alts.some(function (a) { return phraseHit(a, it.text, it.words); });
+        });
+        it.el.hidden = !ok;
+        if (ok) count++;
+      });
+      sections.forEach(function (sec) {
+        sec.hidden = !!q && !sec.querySelector('.dish-row:not([hidden]), .set-card:not([hidden])');
+        sec.querySelectorAll('.menu-sub').forEach(function (h) {
+          var list = h.nextElementSibling;
+          h.hidden = !!q && !(list && list.querySelector('.dish-row:not([hidden])'));
+        });
+        var note = sec.querySelector('.menu-note');
+        if (note) note.hidden = !!q;
+      });
+      catA.forEach(function (a) {
+        var target = document.querySelector(a.getAttribute('href'));
+        a.classList.toggle('is-empty', !!(target && target.hidden));
+      });
+      empty.hidden = !q || count > 0;
+      emptyQ.textContent = '“' + q + '”';
+      status.textContent = q ? (count ? count + (count === 1 ? ' dish' : ' dishes') + ' found' : '') : '';
+      // Keep the results in view just under the bar
+      var head = document.querySelector('.menu-head');
+      if (q && head) {
+        var target = head.offsetTop + head.offsetHeight - 67;
+        if (window.scrollY > target + 2) {
+          if (lenis) lenis.scrollTo(target, { immediate: true }); else window.scrollTo(0, target);
+        }
+      }
+      if (typeof checkCat === 'function') checkCat();
+    };
+    // Shorter prompt where the box is narrow
+    var mqSmall = window.matchMedia('(max-width: 860px)');
+    var setPlaceholder = function () { searchInput.placeholder = mqSmall.matches ? 'Search' : 'Search the menu'; };
+    setPlaceholder();
+    if (mqSmall.addEventListener) mqSmall.addEventListener('change', setPlaceholder);
+    var debounce;
+    searchInput.addEventListener('input', function () { clearTimeout(debounce); debounce = setTimeout(run, 120); });
+    clearBtn.addEventListener('click', function () { searchInput.value = ''; run(); searchInput.focus(); });
+    searchInput.addEventListener('keydown', function (e) { if (e.key === 'Escape') { searchInput.value = ''; run(); } });
   }
 
   /* Magnetic buttons ------------------------------------------------------- */

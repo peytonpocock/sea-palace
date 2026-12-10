@@ -56,7 +56,7 @@
         <div class="section-index"><span>&#9670;</span> Menus</div>
         <h1 class="display menu-title reveal">The restaurant <em>menu</em></h1>
         <div class="menu-head-foot reveal">
-          <p class="menu-lead">Cantonese, Peking &amp; Szechuan dishes, cooked fresh to order. Please tell us about any allergies when you order, and we&#8217;ll happily guide you.</p>
+          <p class="menu-lead" id="menu-intro">Cantonese, Peking &amp; Szechuan dishes, cooked fresh to order. Please tell us about any allergies when you order, and we&#8217;ll happily guide you.<a class="ast" href="#allergens" aria-label="Allergen advice">*</a></p>
           <nav class="menu-switch" aria-label="Our menus">
             <a href="menu.html" aria-current="page">Restaurant</a>
             <a href="https://www.seapalacepenzance.com/takeaway-menu">Takeaway</a>
@@ -66,30 +66,41 @@
       </div>
     </section>
 
-    <!-- Sticky category bar -->
-    <nav class="menu-cats" aria-label="Menu sections" data-menu-cats data-lenis-prevent>
-      <ul>
-      <li><a href="#duck-feature">Crispy duck</a></li>
-      <li><a href="#appetisers">Appetisers</a></li>
-      <li><a href="#soup">Soup</a></li>
-      <li><a href="#seafood">Seafood</a></li>
-      <li><a href="#pork">Pork</a></li>
-      <li><a href="#beef">Beef</a></li>
-      <li><a href="#chicken">Chicken</a></li>
-      <li><a href="#duck">Duck</a></li>
-      <li><a href="#specials">Special Dishes</a></li>
-      <li><a href="#chef">Chef’s Specials</a></li>
-      <li><a href="#sizzling">Sizzling</a></li>
-      <li><a href="#chow-mein">Chow Mein</a></li>
-      <li><a href="#rice">Rice</a></li>
-      <li><a href="#extras">Extras</a></li>
-      <li><a href="#vegetarian">Vegetarian</a></li>
-      <li><a href="#set-meals">Set meals</a></li>
-      </ul>
-    </nav>
+    <!-- Sticky bar: which menu, sections and search -->
+    <div class="menu-bar" data-menu-bar>
+      <div class="menu-bar-inner">
+        <p class="menu-bar-label"><span>Now viewing</span> Restaurant menu</p>
+        <nav class="menu-cats" aria-label="Menu sections" data-menu-cats data-lenis-prevent>
+          <ul>
+            <li><a href="#appetisers">Appetisers</a></li>
+            <li><a href="#soup">Soup</a></li>
+            <li><a href="#seafood">Seafood</a></li>
+            <li><a href="#pork">Pork</a></li>
+            <li><a href="#beef">Beef</a></li>
+            <li><a href="#chicken">Chicken</a></li>
+            <li><a href="#duck">Duck</a></li>
+            <li><a href="#specials">Special Dishes</a></li>
+            <li><a href="#chef">Chef’s Specials</a></li>
+            <li><a href="#sizzling">Sizzling</a></li>
+            <li><a href="#chow-mein">Chow Mein</a></li>
+            <li><a href="#rice">Rice</a></li>
+            <li><a href="#extras">Extras</a></li>
+            <li><a href="#vegetarian">Vegetarian</a></li>
+            <li><a href="#set-meals">Set meals</a></li>
+          </ul>
+        </nav>
+        <div class="menu-search" role="search">
+          <label class="sr-only" for="menu-search-input">Search the menu</label>
+          <svg class="menu-search-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <input id="menu-search-input" type="search" placeholder="Search the menu" autocomplete="off" spellcheck="false" data-menu-search>
+          <button type="button" class="menu-search-clear" aria-label="Clear search" data-menu-search-clear hidden>&#215;</button>
+        </div>
+      </div>
+      <p class="menu-search-status" aria-live="polite" data-menu-search-status></p>
+    </div>
 
-    <!-- Chef's recommendation -->
-    <section class="duck-feature" id="duck-feature">
+    <!-- Chef's recommendation, hidden for now (remove the hidden attribute to show it) -->
+    <section class="duck-feature" id="duck-feature" hidden>
       <div class="wrap duck-grid">
         <figure class="duck-img reveal"><div class="frame"><img src="assets/img/food/banquet-table.webp" alt="A table laid with dishes to share" loading="lazy" width="1000" height="750"></div></figure>
         <div class="duck-copy reveal">
@@ -1136,6 +1147,22 @@
             <header><h3>Vegan Set Meal</h3><p class="set-price">£30 <span>per person</span></p></header>
             <div class="set-course"><h4>Starters</h4><ul><li>Kebab Satay Tofu</li><li>Vegetarian Seaweed</li><li>Garlic Mushrooms</li><li>Vegetable Lettuce Wrap</li></ul></div><div class="set-course"><h4>Mains</h4><ul><li>Deep-Fried Chilli Pepper Tofu</li><li>Stir-Fried Mixed Vegetables in Black Bean Sauce</li><li>Sweet &amp; Sour Tofu Cantonese Style</li><li>Boiled Rice</li><li>Stir-Fried Vermicelli with Beansprouts</li></ul></div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="menu-empty wrap" data-menu-empty hidden>
+      <p class="menu-empty-title">Nothing quite matches <em data-menu-empty-q></em></p>
+      <p>Try another word, or call us on <a href="tel:01736330997">01736 330997</a> and we&#8217;ll help.</p>
+    </div>
+
+    <section class="allergens" id="allergens">
+      <div class="wrap allergens-inner">
+        <a class="ast ast--big" href="#menu-intro" aria-label="Back to the top of the menu">*</a>
+        <div>
+          <h2 class="allergens-title">Allergen advice</h2>
+          <p>Some of our dishes contain allergens, including peanuts and other nuts, sesame, soya, gluten, crustaceans, molluscs, fish, egg, milk, celery, mustard and sulphites. Everything is cooked to order in one kitchen, so we can&#8217;t guarantee any dish is completely free from traces.</p>
+          <p>Please tell us about any allergies or dietary needs when you order, and we&#8217;ll talk you through the menu. Full allergen information is available on request.</p>
         </div>
       </div>
     </section>

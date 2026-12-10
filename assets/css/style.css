@@ -1242,7 +1242,6 @@ html, body { overflow-x: clip; }
    Menu page
    ========================================================================== */
 
-.page-menu .site-header { color: var(--ink); }
 
 .menu-head {
   position: relative;
@@ -1287,8 +1286,8 @@ html, body { overflow-x: clip; }
 .menu-switch a:hover { border-color: var(--ink); }
 .menu-switch a[aria-current="page"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 
-/* Sticky category bar */
-.menu-cats {
+/* Sticky bar: menu label, categories, search */
+.menu-bar {
   position: sticky;
   top: 67px; /* solid header height, less its border */
   z-index: 20;
@@ -1297,16 +1296,45 @@ html, body { overflow-x: clip; }
   backdrop-filter: blur(12px);
   border-block: 1px solid var(--line);
 }
+.menu-bar-inner {
+  width: var(--wrap);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(18px, 2.4vw, 36px);
+}
+.menu-bar-label {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 19px;
+  color: var(--lacquer);
+  white-space: nowrap;
+  padding-right: clamp(18px, 2.4vw, 36px);
+  border-right: 1px solid var(--line);
+  line-height: 1.1;
+}
+.menu-bar-label span {
+  display: block;
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 2px;
+}
 .menu-cats ul {
   list-style: none;
-  margin: 0 auto;
-  padding: 0 calc((100% - var(--wrap)) / 2);
+  margin: 0;
+  padding: 0 12px;
   display: flex;
-  gap: clamp(18px, 2.4vw, 34px);
+  gap: clamp(18px, 2.2vw, 30px);
   overflow-x: auto;
   scrollbar-width: none;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent);
-  mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 14px, #000 calc(100% - 24px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 14px, #000 calc(100% - 24px), transparent);
 }
 .menu-cats ul::-webkit-scrollbar { display: none; }
 .menu-cats a {
@@ -1334,8 +1362,71 @@ html, body { overflow-x: clip; }
 .menu-cats a:hover { color: var(--ink); }
 .menu-cats a.is-active { color: var(--lacquer); }
 .menu-cats a.is-active::after { transform: scaleX(1); }
+.menu-cats a.is-empty { opacity: 0.3; pointer-events: none; }
+
+.menu-search { position: relative; display: flex; align-items: center; }
+.menu-search-icon { position: absolute; left: 14px; width: 15px; height: 15px; color: var(--ink-soft); pointer-events: none; }
+.menu-search input {
+  width: clamp(190px, 17vw, 250px);
+  padding: 10px 34px 10px 38px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.35);
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.3s var(--ease), background-color 0.3s var(--ease), width 0.5s var(--ease);
+  -webkit-appearance: none;
+  appearance: none;
+}
+.menu-search input::-webkit-search-cancel-button { display: none; }
+.menu-search input::placeholder { color: var(--ink-soft); opacity: 0.8; }
+.menu-search input:focus { border-color: var(--ink); background: var(--paper); }
+.menu-search-clear {
+  position: absolute;
+  right: 6px;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.menu-search-clear:hover { color: var(--lacquer); }
+.menu-search-status:empty { display: none; }
+.menu-search-status {
+  width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 0 10px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  text-align: right;
+}
+.dish-row[hidden], .menu-sec[hidden], .set-card[hidden] { display: none; }
+
+.menu-empty { padding-block: clamp(70px, 9vw, 130px); text-align: center; color: var(--ink-soft); }
+.menu-empty-title { font-family: var(--serif); font-size: clamp(28px, 3vw, 42px); color: var(--ink); margin-bottom: 10px; }
+.menu-empty-title em { color: var(--lacquer); }
+.menu-empty a { color: var(--lacquer); border-bottom: 1px solid currentColor; }
+
+/* Allergen asterisks link to each other */
+.ast { color: var(--lacquer); font-weight: 600; margin-left: 2px; text-decoration: none; transition: opacity 0.3s; }
+.ast:hover { opacity: 0.6; }
+.allergens { padding-block: clamp(60px, 7vw, 100px); border-top: 1px solid var(--line); }
+.allergens-inner { display: grid; grid-template-columns: 50px minmax(0, 62ch); gap: clamp(16px, 2vw, 30px); align-items: start; }
+.ast--big { font-family: var(--serif); font-size: 64px; line-height: 0.8; margin: 0; padding-top: 6px; }
+.allergens-title { font-family: var(--serif); font-weight: 400; font-size: 30px; margin-bottom: 14px; }
+.allergens p { color: var(--ink-soft); font-size: 15px; }
+.allergens p + p { margin-top: 10px; }
+
 
 .page-menu section[id] { scroll-margin-top: 120px; }
+@media (max-width: 860px) { .page-menu section[id] { scroll-margin-top: 170px; } }
 
 /* Chef's recommendation */
 .duck-feature { background: var(--lacquer-deep); color: var(--paper); padding-block: clamp(70px, 9vw, 130px); }
@@ -1460,6 +1551,12 @@ html, body { overflow-x: clip; }
 }
 @media (max-width: 860px) {
   .menu-head-foot { grid-template-columns: 1fr; }
+  .menu-bar-inner { grid-template-columns: 1fr auto; grid-template-areas: "label search" "cats cats"; column-gap: 14px; row-gap: 0; padding-top: 10px; }
+  .menu-bar-label { grid-area: label; border-right: 0; padding-right: 0; font-size: 17px; }
+  .menu-search { grid-area: search; }
+  .menu-search input { width: 150px; padding-block: 8px; }
+  .menu-search input:focus { width: min(230px, 56vw); }
+  .menu-cats { grid-area: cats; margin-inline: -12px; }
   .duck-grid { grid-template-columns: 1fr; }
   .menu-sec-grid { grid-template-columns: 1fr; gap: 24px; }
   .menu-sec-head { position: static; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
