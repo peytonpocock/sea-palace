@@ -1442,7 +1442,7 @@ html, body { overflow-x: clip; }
 
 /* Sections */
 .menu-sec { padding-block: clamp(60px, 7vw, 110px) 0; }
-.menu-sec:last-of-type { padding-bottom: clamp(60px, 7vw, 110px); }
+.menu-sec--last { padding-bottom: clamp(80px, 9vw, 140px); }
 .menu-sec-grid {
   display: grid;
   grid-template-columns: minmax(200px, 3fr) 9fr;
