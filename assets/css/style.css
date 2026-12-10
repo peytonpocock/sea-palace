@@ -564,6 +564,9 @@ address { font-style: normal; }
 .interior-grid .frame:hover img { transform: scale(1.02); }
 figure { margin: 0; }
 
+/* Nothing should ever push the page sideways */
+html, body { overflow-x: clip; }
+
 /* 04 Visit strip, quick details ------------------------------------------- */
 
 .visit-strip {
@@ -590,7 +593,7 @@ figure { margin: 0; }
 
 /* 06 Words ------------------------------------------------------------------ */
 
-.words { text-align: center; }
+.words { text-align: center; overflow-x: clip; }
 .words .section-index { text-align: left; }
 
 .quotes {
