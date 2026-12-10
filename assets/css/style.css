@@ -219,7 +219,7 @@ address { font-style: normal; }
 .hero-mist img { -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent); mask-image: linear-gradient(to bottom, #000 70%, transparent); }
 .hero-mist img { object-position: center top; }
 
-.hero-fore { bottom: -2%; height: 64%; left: -13%; right: -3%; }
+.hero-fore { bottom: -5%; height: 64%; left: -4%; right: -4%; } /* symmetric so the god in red, at the image's centre, sits mid screen */
 .hero-fore img { object-fit: cover; object-position: center top; }
 
 .hero-title-wrap {
@@ -324,9 +324,9 @@ address { font-style: normal; }
 }
 
 /* Hero intro animation */
-.js .hero-sky img { transform: scale(1.22); transition: transform 3s var(--ease); }
-.js .hero-mist img { opacity: 0; transform: translateY(14%) scale(1.04); transition: opacity 2.2s var(--ease) 0.3s, transform 2.8s var(--ease) 0.3s; }
-.js .hero-fore img { transform: translateY(22%) scale(1.04); transition: transform 2.4s var(--ease) 0.15s; }
+.js .hero-sky img { transform: scale(1.38); transition: transform 3.4s var(--ease); }
+.js .hero-mist img { opacity: 0; transform: translateY(24%) scale(1.15); transition: opacity 2.2s var(--ease) 0.3s, transform 3.2s var(--ease) 0.25s; }
+.js .hero-fore img { transform: translateY(30%) scale(1.22); transform-origin: 50% 100%; transition: transform 2.8s var(--ease) 0.1s; }
 .js .hero-title-row > * { transform: translateY(105%); transition: transform 1.4s var(--ease); }
 .js .hero-title-row:nth-child(2) > * { transition-delay: 0.12s; }
 .js .hero-kicker, .js .hero-foot { opacity: 0; transition: opacity 1.4s var(--ease) 0.8s; }
@@ -858,7 +858,7 @@ figure { margin: 0; }
   .hero { height: clamp(560px, 76svh, 680px); min-height: 0; }
   .hero-title-wrap { padding-top: 112px; }
   .hero-fore { height: 54%; bottom: -1%; }
-  .hero-fore img { object-position: 44% top; }
+  .hero-fore img { object-position: 50% top; }
   .hero-mist { height: 64%; bottom: 0; }
   .hero-foot { grid-template-columns: 1fr auto; }
   .hero-foot-item--right { display: none; }
