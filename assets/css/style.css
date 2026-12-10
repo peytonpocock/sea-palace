@@ -138,7 +138,6 @@ address { font-style: normal; }
   height: 68px;
   border-color: var(--line);
 }
-.site-header.is-hidden { transform: translateY(-100%); }
 .site-header { transition-property: background-color, color, height, border-color, transform; transition-duration: 0.5s; }
 
 .brand { position: relative; display: block; width: clamp(128px, 11vw, 158px); }

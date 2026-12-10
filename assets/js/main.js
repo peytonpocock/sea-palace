@@ -30,10 +30,9 @@
   /* Year ------------------------------------------------------------------- */
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
-  /* Header: solid after hero, hides on scroll down, returns on scroll up ---- */
+  /* Header: turns solid once past the hero, always stays visible ---------- */
   var header = document.querySelector('[data-header]');
   var hero = document.querySelector('[data-hero]');
-  var lastY = window.scrollY;
 
   /* Mobile nav ------------------------------------------------------------- */
   var toggle = document.querySelector('[data-nav-toggle]');
@@ -224,10 +223,7 @@
     if (header) {
       var heroH = hero ? hero.offsetHeight : 0;
       header.classList.toggle('is-solid', y > heroH - 90);
-      header.classList.toggle('is-hidden', y > heroH && y > lastY + 2 && !doc.classList.contains('nav-open'));
-      if (y < lastY - 2) header.classList.remove('is-hidden');
     }
-    lastY = y;
 
     if (!reduceMotion) {
       // Hero: each layer drifts at its own speed, plus a gentle mouse sway
