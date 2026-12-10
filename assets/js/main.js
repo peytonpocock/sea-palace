@@ -1,0 +1,291 @@
+/* Sea Palace, Penzance. Small, dependency free interactions. */
+(function () {
+  'use strict';
+
+  var doc = document.documentElement;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var lerp = function (a, b, t) { return a + (b - a) * t; };
+
+  /* Intro ------------------------------------------------------------------ */
+  var start = function () { requestAnimationFrame(function () { doc.classList.add('is-loaded'); }); };
+  var heroImg = document.querySelector('.hero-fore img');
+  if (heroImg && !heroImg.complete) {
+    heroImg.addEventListener('load', start, { once: true });
+    setTimeout(start, 1600);
+  } else {
+    start();
+  }
+
+  /* Year ------------------------------------------------------------------- */
+  document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+  /* Header: solid after hero, hides on scroll down, returns on scroll up ---- */
+  var header = document.querySelector('[data-header]');
+  var hero = document.querySelector('[data-hero]');
+  var lastY = window.scrollY;
+
+  /* Mobile nav ------------------------------------------------------------- */
+  var toggle = document.querySelector('[data-nav-toggle]');
+  var closeNav = function () {
+    doc.classList.remove('nav-open');
+    toggle.setAttribute('aria-expanded', 'false');
+  };
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      var open = doc.classList.toggle('nav-open');
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+    document.querySelectorAll('#main-nav a').forEach(function (a) { a.addEventListener('click', closeNav); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeNav(); });
+  }
+
+  /* Live opening status pill + today's row --------------------------------- */
+  // Hours in minutes from midnight, by JS day (0 = Sunday). null = closed.
+  var HOURS = { 0: [990, 1320], 1: [990, 1320], 2: null, 3: [990, 1320], 4: [990, 1320], 5: [990, 1320], 6: [990, 1350] };
+  var londonNow = function () {
+    try {
+      var parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+      var get = function (t) { return parts.find(function (p) { return p.type === t; }).value; };
+      var dayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+      return { day: dayMap[get('weekday')], mins: (parseInt(get('hour'), 10) % 24) * 60 + parseInt(get('minute'), 10) };
+    } catch (e) {
+      var d = new Date();
+      return { day: d.getDay(), mins: d.getHours() * 60 + d.getMinutes() };
+    }
+  };
+  var fmt = function (m) {
+    var h = Math.floor(m / 60), mm = m % 60, suffix = h >= 12 ? 'pm' : 'am';
+    h = h % 12 || 12;
+    return h + (mm ? ':' + String(mm).padStart(2, '0') : '') + suffix;
+  };
+  var now = londonNow();
+  var todayRow = document.querySelector('[data-hours] [data-day="' + now.day + '"]');
+  if (todayRow) todayRow.classList.add('is-today');
+
+  var status = document.createElement('p');
+  status.className = 'status';
+  var today = HOURS[now.day];
+  var statusText;
+  if (today && now.mins >= today[0] && now.mins < today[1]) {
+    status.classList.add('is-open');
+    statusText = 'Open now, until ' + fmt(today[1]);
+  } else if (today && now.mins < today[0]) {
+    statusText = 'Opens today at ' + fmt(today[0]);
+  } else {
+    var next = (now.day + 1) % 7;
+    while (!HOURS[next]) next = (next + 1) % 7;
+    var names = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    statusText = 'Opens ' + (next === (now.day + 1) % 7 ? 'tomorrow' : names[next]) + ' at ' + fmt(HOURS[next][0]);
+  }
+  status.innerHTML = '<span class="status-dot" aria-hidden="true"></span>' + statusText;
+  var heroFootRight = document.querySelector('.hero-foot-item--right');
+  if (heroFootRight) heroFootRight.prepend(status);
+
+  /* Statement: split into words, light up as it scrolls through ------------ */
+  var statement = document.querySelector('[data-split]');
+  var words = [];
+  if (statement) {
+    var text = statement.textContent.trim().replace(/\s+/g, ' ');
+    statement.setAttribute('aria-label', text);
+    statement.innerHTML = text.split(' ').map(function (w) {
+      return '<span class="w" aria-hidden="true">' + w + '</span>';
+    }).join(' ');
+    words = Array.prototype.slice.call(statement.querySelectorAll('.w'));
+  }
+
+  /* Reveal on scroll ------------------------------------------------------- */
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.05 });
+    reveals.forEach(function (el, i) {
+      // Stagger siblings that sit in the same row
+      var idx = Array.prototype.indexOf.call(el.parentNode.children, el);
+      el.style.transitionDelay = (idx % 4) * 90 + 'ms';
+      io.observe(el);
+    });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('is-in'); });
+  }
+
+  /* Scroll driven parallax (hero layers, framed images, interior hero) ----- */
+  var heroLayers = Array.prototype.slice.call(document.querySelectorAll('.hero-layer'));
+  var innerParallax = Array.prototype.slice.call(document.querySelectorAll('[data-inner-parallax]'));
+  var mouse = { x: 0, y: 0, cx: 0, cy: 0 };
+
+  if (finePointer && !reduceMotion && hero) {
+    hero.addEventListener('pointermove', function (e) {
+      mouse.x = (e.clientX / window.innerWidth) - 0.5;
+      mouse.y = (e.clientY / window.innerHeight) - 0.5;
+    });
+    hero.addEventListener('pointerleave', function () { mouse.x = 0; mouse.y = 0; });
+  }
+
+  var vh = window.innerHeight;
+  window.addEventListener('resize', function () { vh = window.innerHeight; });
+
+  var tick = function () {
+    var y = window.scrollY;
+
+    // Header state
+    if (header) {
+      var heroH = hero ? hero.offsetHeight : 0;
+      header.classList.toggle('is-solid', y > heroH - 90);
+      header.classList.toggle('is-hidden', y > heroH && y > lastY + 2 && !doc.classList.contains('nav-open'));
+      if (y < lastY - 2) header.classList.remove('is-hidden');
+    }
+    lastY = y;
+
+    if (!reduceMotion) {
+      // Hero: each layer drifts at its own speed, plus a gentle mouse sway
+      mouse.cx = lerp(mouse.cx, mouse.x, 0.06);
+      mouse.cy = lerp(mouse.cy, mouse.y, 0.06);
+      if (y < vh * 1.2) {
+        heroLayers.forEach(function (layer) {
+          var speed = parseFloat(layer.dataset.speed || 0);
+          var m = parseFloat(layer.dataset.mouse || 0);
+          var tx = -mouse.cx * m;
+          var ty = y * speed - mouse.cy * m * 0.5;
+          layer.style.transform = 'translate3d(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px,0)';
+        });
+        var title = document.querySelector('.hero-title-wrap');
+        if (title) title.style.opacity = Math.max(0, 1 - y / (vh * 0.55)).toFixed(3);
+      }
+
+      // Images that slowly slide inside their frame
+      innerParallax.forEach(function (frame) {
+        var r = frame.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        var p = (r.top + r.height / 2 - vh / 2) / (vh + r.height); // -0.5 .. 0.5
+        var img = frame.querySelector('img');
+        var amt = frame.classList.contains('interior-hero') ? 18 : 8;
+        img.style.translate = '0 ' + (p * amt).toFixed(2) + '%';
+      });
+
+      // Statement words light up as the paragraph passes the middle of the screen
+      if (words.length) {
+        var sr = statement.getBoundingClientRect();
+        var progress = (vh * 0.85 - sr.top) / (sr.height + vh * 0.35);
+        var lit = Math.round(Math.min(1, Math.max(0, progress)) * words.length);
+        for (var i = 0; i < words.length; i++) words[i].classList.toggle('is-on', i < lit);
+      }
+    }
+
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+
+  /* Menu list: floating preview image follows the cursor ------------------- */
+  var list = document.querySelector('[data-menu-list]');
+  var preview = document.querySelector('[data-menu-preview]');
+  if (list && preview && finePointer && !reduceMotion) {
+    var pImg = preview.querySelector('img');
+    var pos = { x: 0, y: 0, cx: 0, cy: 0 };
+    var follow = function () {
+      pos.cx = lerp(pos.cx, pos.x, 0.14);
+      pos.cy = lerp(pos.cy, pos.y, 0.14);
+      var tilt = (pos.x - pos.cx) * 0.04;
+      preview.style.left = pos.cx + 'px';
+      preview.style.top = pos.cy + 'px';
+      preview.style.rotate = Math.max(-8, Math.min(8, tilt)).toFixed(2) + 'deg';
+      requestAnimationFrame(follow);
+    };
+    requestAnimationFrame(follow);
+    list.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('pointerenter', function (e) {
+        if (pImg.getAttribute('src') !== a.dataset.preview) pImg.src = a.dataset.preview;
+        if (!preview.classList.contains('is-visible')) { pos.cx = e.clientX; pos.cy = e.clientY; }
+        preview.classList.add('is-visible');
+      });
+    });
+    list.addEventListener('pointermove', function (e) { pos.x = e.clientX + 140; pos.y = e.clientY; });
+    list.addEventListener('pointerleave', function () { preview.classList.remove('is-visible'); });
+    // Preload the preview images
+    list.querySelectorAll('a').forEach(function (a) { var i = new Image(); i.src = a.dataset.preview; });
+  }
+
+  /* Reviews: gentle rotation with progress lines --------------------------- */
+  var quotes = Array.prototype.slice.call(document.querySelectorAll('[data-quotes] .quote'));
+  var dots = document.querySelector('[data-quote-dots]');
+  if (quotes.length && dots) {
+    var current = 0, timer;
+    var show = function (n) {
+      current = (n + quotes.length) % quotes.length;
+      quotes.forEach(function (q, i) {
+        q.classList.toggle('is-active', i === current);
+        q.setAttribute('aria-hidden', String(i !== current));
+      });
+      Array.prototype.forEach.call(dots.children, function (d, i) {
+        d.setAttribute('aria-selected', String(i === current));
+        d.tabIndex = i === current ? 0 : -1;
+      });
+      clearTimeout(timer);
+      if (!reduceMotion) timer = setTimeout(function () { show(current + 1); }, 7000);
+    };
+    quotes.forEach(function (q, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-label', 'Review ' + (i + 1));
+      b.addEventListener('click', function () { show(i); });
+      dots.appendChild(b);
+    });
+    show(0);
+  }
+
+  /* Magnetic buttons ------------------------------------------------------- */
+  if (finePointer && !reduceMotion) {
+    document.querySelectorAll('[data-magnetic]').forEach(function (el) {
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        var dx = e.clientX - (r.left + r.width / 2);
+        var dy = e.clientY - (r.top + r.height / 2);
+        el.style.transform = 'translate(' + dx * 0.25 + 'px,' + dy * 0.35 + 'px)';
+      });
+      el.addEventListener('pointerleave', function () { el.style.transform = ''; });
+    });
+  }
+
+  /* Custom cursor: a small ink dot that grows over links and images -------- */
+  if (finePointer && !reduceMotion) {
+    var cursor = document.createElement('div');
+    cursor.className = 'cursor';
+    cursor.innerHTML = '<span class="cursor-label"></span>';
+    document.body.appendChild(cursor);
+    var label = cursor.firstChild;
+    var c = { x: -100, y: -100, cx: -100, cy: -100 };
+    window.addEventListener('pointermove', function (e) { c.x = e.clientX; c.y = e.clientY; doc.classList.add('has-cursor'); });
+    document.addEventListener('pointerleave', function () { doc.classList.remove('has-cursor'); });
+    var move = function () {
+      c.cx = lerp(c.cx, c.x, 0.2);
+      c.cy = lerp(c.cy, c.y, 0.2);
+      cursor.style.transform = 'translate3d(' + c.cx + 'px,' + c.cy + 'px,0)';
+      requestAnimationFrame(move);
+    };
+    requestAnimationFrame(move);
+
+    document.addEventListener('pointerover', function (e) {
+      var t = e.target.closest('a, button, [data-cursor]');
+      cursor.classList.toggle('is-link', !!t);
+      var text = t && t.dataset.cursor ? t.dataset.cursor : '';
+      label.textContent = text;
+      cursor.classList.toggle('has-label', !!text);
+      cursor.classList.toggle('is-dark-zone', !!e.target.closest('.dishes, .interior, .visit, .site-footer, .hero'));
+    });
+  }
+
+  /* Footer wordmark: letters rise as the pointer passes -------------------- */
+  var word = document.querySelector('.footer-word');
+  if (word) {
+    word.innerHTML = word.textContent.split('').map(function (ch) {
+      return ch === ' ' ? '<span class="l sp">&nbsp;</span>' : '<span class="l">' + ch + '</span>';
+    }).join('');
+  }
+})();
