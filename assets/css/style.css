@@ -1094,3 +1094,23 @@ figure { margin: 0; }
   .fest-tag { display: block; margin: 4px 0 0; vertical-align: baseline; }
   .fest-row.is-today .fest-day::after { display: block; margin: 4px 0 0; }
 }
+
+/* Interactive wave lines (background for dark bands) ------------------------ */
+
+.interactive-wave-lines {
+  pointer-events: none;
+  color: var(--gold);
+  background-color: transparent;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  opacity: 0.22;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+}
+.dishes, .visit { position: relative; isolation: isolate; }
+.dishes > .wrap, .visit > .wrap { position: relative; z-index: 1; }
+.visit .interactive-wave-lines { color: #f1dcc0; opacity: 0.14; }
