@@ -1580,3 +1580,31 @@ html, body { overflow-x: clip; }
   color: var(--ink);
 }
 .menu-lead-note a { color: var(--lacquer); border-bottom: 1px solid rgba(163, 35, 27, 0.35); }
+.dish-code {
+  flex: none;
+  min-width: 36px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--lacquer);
+}
+.dish-code + .dish-name { min-width: 0; }
+.dish-row:has(.dish-code) .dish-desc { padding-left: 46px; }
+.dish-tag {
+  flex: none;
+  align-self: center;
+  padding: 2px 7px;
+  border: 1px solid var(--lacquer);
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--lacquer);
+}
+.dish-row--cn .dish-name { font-family: var(--han); font-weight: 500; font-size: clamp(18px, 1.35vw, 20px); letter-spacing: 0.04em; }
+.dish-row--cn .dish-en { font-family: var(--serif); font-style: italic; font-size: 16px; }
+.set-grid--2 { grid-template-columns: repeat(2, minmax(0, 420px)); }
+@media (max-width: 600px) { .set-grid--2 { grid-template-columns: 1fr; } }
+.menu-title[lang="zh-Hans"] { font-family: var(--han); font-weight: 300; letter-spacing: 0.02em; }
+.menu-title[lang="zh-Hans"] em { font-style: normal; }

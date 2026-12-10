@@ -543,7 +543,8 @@
     var items = Array.prototype.slice.call(document.querySelectorAll('.dish-row, .set-card')).map(function (el) {
       var sec = el.closest('section');
       var title = sec ? (sec.querySelector('.menu-sec-title, .display') || {}).textContent || '' : '';
-      var text = norm(el.textContent + ' ' + title + ' ' + (sec ? sec.id.replace(/-/g, ' ') : ''));
+      var parts = Array.prototype.map.call(el.querySelectorAll('.dish-code, .dish-name, .dish-desc, .dish-options li, .dish-tag, h3, .set-course li'), function (n) { return n.textContent; });
+      var text = norm(parts.join(' ') + ' ' + title + ' ' + (sec ? sec.id.replace(/-/g, ' ') : ''));
       return { el: el, sec: sec, text: text, words: text.split(' ') };
     });
     var sections = Array.prototype.slice.call(document.querySelectorAll('.menu-sec, .set-meals'));
