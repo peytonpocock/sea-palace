@@ -281,15 +281,30 @@
       requestAnimationFrame(follow);
     };
     requestAnimationFrame(follow);
-    list.querySelectorAll('a').forEach(function (a) {
-      a.addEventListener('pointerenter', function (e) {
-        if (pImg.getAttribute('src') !== a.dataset.preview) pImg.src = a.dataset.preview;
-        if (!preview.classList.contains('is-visible')) { pos.cx = e.clientX; pos.cy = e.clientY; }
-        preview.classList.add('is-visible');
-      });
-    });
-    list.addEventListener('pointermove', function (e) { pos.x = e.clientX + 140; pos.y = e.clientY; });
-    list.addEventListener('pointerleave', function () { preview.classList.remove('is-visible'); });
+    // Track the pointer from anywhere, so a row that scrolls under a still mouse
+    // shows its preview in the right place instead of the top corner.
+    var lastPointer = null, current = null;
+    var showFor = function (a, x, y) {
+      if (pImg.getAttribute('src') !== a.dataset.preview) pImg.src = a.dataset.preview;
+      pos.x = x + 140; pos.y = y;
+      if (!preview.classList.contains('is-visible')) { pos.cx = pos.x; pos.cy = pos.y; }
+      preview.classList.add('is-visible');
+      current = a;
+    };
+    var hide = function () { preview.classList.remove('is-visible'); current = null; };
+    var hitTest = function () {
+      if (!lastPointer) return;
+      var el = document.elementFromPoint(lastPointer.x, lastPointer.y);
+      var a = el && el.closest('[data-menu-list] a');
+      if (a) showFor(a, lastPointer.x, lastPointer.y);
+      else if (current) hide();
+    };
+    window.addEventListener('pointermove', function (e) {
+      lastPointer = { x: e.clientX, y: e.clientY };
+      hitTest();
+    }, { passive: true });
+    window.addEventListener('scroll', hitTest, { passive: true });
+    document.addEventListener('pointerleave', hide);
     // Preload the preview images
     list.querySelectorAll('a').forEach(function (a) { var i = new Image(); i.src = a.dataset.preview; });
   }
@@ -344,7 +359,10 @@
     document.body.appendChild(cursor);
     var label = cursor.firstChild;
     var c = { x: -100, y: -100, cx: -100, cy: -100 };
-    window.addEventListener('pointermove', function (e) { c.x = e.clientX; c.y = e.clientY; doc.classList.add('has-cursor'); });
+    window.addEventListener('pointermove', function (e) {
+      c.x = e.clientX; c.y = e.clientY;
+      doc.classList.toggle('has-cursor', !(e.target.closest && e.target.closest('.map')));
+    });
     document.addEventListener('pointerleave', function () { doc.classList.remove('has-cursor'); });
     var move = function () {
       c.cx = lerp(c.cx, c.x, 0.2);
@@ -354,7 +372,14 @@
     };
     requestAnimationFrame(move);
 
+    // Hide our cursor over the Google Map, and whenever the pointer leaves into an iframe or off the page
+    document.addEventListener('pointerout', function (e) {
+      if (!e.relatedTarget || e.relatedTarget.tagName === 'IFRAME') doc.classList.remove('has-cursor');
+    });
+    window.addEventListener('blur', function () { doc.classList.remove('has-cursor'); });
+
     document.addEventListener('pointerover', function (e) {
+      if (e.target.closest('.map')) { doc.classList.remove('has-cursor'); return; }
       var t = e.target.closest('a, button, [data-cursor]');
       cursor.classList.toggle('is-link', !!t);
       var text = t && t.dataset.cursor ? t.dataset.cursor : '';

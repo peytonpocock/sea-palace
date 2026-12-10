@@ -219,7 +219,7 @@ address { font-style: normal; }
 .hero-mist img { -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent); mask-image: linear-gradient(to bottom, #000 70%, transparent); }
 .hero-mist img { object-position: center top; }
 
-.hero-fore { bottom: -5%; height: 64%; left: -4%; right: -4%; } /* symmetric so the god in red, at the image's centre, sits mid screen */
+.hero-fore { bottom: -5%; height: 64%; left: -6%; right: -6%; } /* symmetric so the god in red, at the image's centre, sits mid screen */
 .hero-fore img { object-fit: cover; object-position: center top; }
 
 .hero-title-wrap {
@@ -231,7 +231,7 @@ address { font-style: normal; }
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  padding-top: clamp(96px, 10vh, 130px);
+  padding-top: clamp(130px, 15.5vh, 190px);
   text-align: center;
 }
 
