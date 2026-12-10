@@ -1043,7 +1043,6 @@ figure { margin: 0; }
   border-bottom: 1px solid var(--line);
   transition: padding 0.5s var(--ease), background-color 0.5s var(--ease);
 }
-.fest-row:hover { padding-inline: 12px; background: rgba(255, 255, 255, 0.35); }
 .fest-day {
   font-family: var(--serif);
   font-size: clamp(20px, 1.7vw, 24px);
@@ -1068,7 +1067,6 @@ figure { margin: 0; }
   transform-origin: left;
   transition: transform 0.9s var(--ease);
 }
-.fest-row:hover .fest-rule { transform: scaleX(1); }
 .fest-state {
   font-size: 11px;
   font-weight: 600;
@@ -1181,4 +1179,10 @@ figure { margin: 0; }
 @media (max-width: 1240px) {
   .header-cta-num { display: none; }
   .main-nav ul { gap: clamp(16px, 2vw, 28px); }
+}
+
+/* Christmas rows only react to hover on devices with a real mouse (no sticky tap highlight on phones) */
+@media (hover: hover) and (pointer: fine) {
+  .fest-row:hover { padding-inline: 12px; background: rgba(255, 255, 255, 0.35); }
+  .fest-row:hover .fest-rule { transform: scaleX(1); }
 }
