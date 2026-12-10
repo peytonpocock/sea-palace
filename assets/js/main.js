@@ -126,6 +126,14 @@
   status.innerHTML = '<span class="status-dot" aria-hidden="true"></span>' + statusText;
   var heroFootRight = document.querySelector('.hero-foot-item--right');
   if (heroFootRight) heroFootRight.prepend(status);
+  var stripStatus = document.querySelector('[data-strip-status]');
+  if (stripStatus) {
+    var stripPill = status.cloneNode(true);
+    stripStatus.parentNode.insertBefore(stripPill, stripStatus);
+  }
+  // Scroll cue points at whichever section follows the hero
+  var cue = document.querySelector('[data-scroll-cue]');
+  if (cue && doc.classList.contains('festive-over')) cue.setAttribute('href', '#menus');
 
   /* Snowfall in the hero, December only (London time) --------------------- */
   // data-strength (1 to 10) sets how many flakes fall. Kept low so it stays a quiet backdrop.

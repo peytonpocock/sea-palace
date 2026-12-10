@@ -520,8 +520,8 @@ address { font-style: normal; }
 /* 05 Interior --------------------------------------------------------------- */
 
 .interior {
-  background: var(--ink-2);
-  color: var(--paper);
+  background: var(--paper-2);
+  color: var(--ink);
   padding-bottom: clamp(100px, 13vw, 190px);
 }
 .interior { padding-top: clamp(80px, 10vw, 140px); }
@@ -542,13 +542,13 @@ address { font-style: normal; }
   will-change: transform;
 }
 .interior-body { padding-top: clamp(80px, 10vw, 140px); }
-.interior .display em { color: var(--gold); }
+.interior .display em { color: var(--lacquer); }
 .interior-lead {
   max-width: 52ch;
   margin-top: clamp(28px, 3vw, 44px);
   margin-left: auto;
   font-size: 17px;
-  color: rgba(244, 237, 226, 0.72);
+  color: var(--ink-soft);
 }
 .interior-grid {
   display: grid;
@@ -563,6 +563,30 @@ address { font-style: normal; }
 .interior-grid figure:nth-child(2) { transform: translateY(-40px); }
 .interior-grid .frame:hover img { transform: scale(1.02); }
 figure { margin: 0; }
+
+/* 04 Visit strip, quick details ------------------------------------------- */
+
+.visit-strip {
+  background: var(--lacquer-deep);
+  color: var(--paper);
+  padding-block: clamp(70px, 9vw, 120px);
+}
+.visit-strip .display em { color: #f1dcc0; }
+.strip-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: clamp(30px, 5vw, 80px);
+  align-items: end;
+}
+.strip-main .status { margin: clamp(22px, 2.4vw, 32px) 0 10px; }
+.strip-hours { color: rgba(244, 237, 226, 0.72); font-size: 15px; }
+.strip-main .status + .strip-hours { margin-top: 0; }
+.strip-main > .strip-hours:nth-child(2) { margin-top: clamp(22px, 2.4vw, 32px); }
+.strip-links { display: flex; gap: 36px; padding-bottom: 6px; }
+@media (max-width: 600px) {
+  .strip-grid { grid-template-columns: 1fr; }
+  .strip-links { flex-direction: column; gap: 20px; align-items: flex-start; }
+}
 
 /* 06 Words ------------------------------------------------------------------ */
 
