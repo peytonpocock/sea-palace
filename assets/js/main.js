@@ -318,33 +318,88 @@
     list.querySelectorAll('a').forEach(function (a) { var i = new Image(); i.src = a.dataset.preview; });
   }
 
-  /* Reviews: gentle rotation with progress lines --------------------------- */
-  var quotes = Array.prototype.slice.call(document.querySelectorAll('[data-quotes] .quote'));
+  /* Reviews: rotation with progress lines, swipe or drag to change -------- */
+  var quotesEl = document.querySelector('[data-quotes]');
+  var quotes = quotesEl ? Array.prototype.slice.call(quotesEl.querySelectorAll('.quote')) : [];
   var dots = document.querySelector('[data-quote-dots]');
   if (quotes.length && dots) {
-    var current = 0, timer;
-    var show = function (n) {
-      current = (n + quotes.length) % quotes.length;
+    var qIndex = 0, timer;
+    // The box hugs the active review, so the lines sit just under the name
+    var fitHeight = function () {
+      quotesEl.style.height = quotes[qIndex].offsetHeight + 'px';
+    };
+    var show = function (n, dir) {
+      var next = (n + quotes.length) % quotes.length;
+      quotesEl.style.setProperty('--dir', dir || 1);
       quotes.forEach(function (q, i) {
-        q.classList.toggle('is-active', i === current);
-        q.setAttribute('aria-hidden', String(i !== current));
+        q.classList.toggle('is-leaving', i === qIndex && i !== next);
+        q.classList.toggle('is-active', i === next);
+        q.setAttribute('aria-hidden', String(i !== next));
       });
+      qIndex = next;
+      fitHeight();
       Array.prototype.forEach.call(dots.children, function (d, i) {
-        d.setAttribute('aria-selected', String(i === current));
-        d.tabIndex = i === current ? 0 : -1;
+        d.setAttribute('aria-selected', String(i === qIndex));
+        d.tabIndex = i === qIndex ? 0 : -1;
       });
       clearTimeout(timer);
-      if (!reduceMotion) timer = setTimeout(function () { show(current + 1); }, 7000);
+      if (!reduceMotion) timer = setTimeout(function () { show(qIndex + 1, 1); }, 7000);
     };
     quotes.forEach(function (q, i) {
       var b = document.createElement('button');
       b.type = 'button';
       b.setAttribute('role', 'tab');
       b.setAttribute('aria-label', 'Review ' + (i + 1));
-      b.addEventListener('click', function () { show(i); });
+      b.addEventListener('click', function () { if (i !== qIndex) show(i, i > qIndex ? 1 : -1); });
       dots.appendChild(b);
     });
-    show(0);
+    dots.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { show(qIndex + 1, 1); dots.children[qIndex].focus(); }
+      if (e.key === 'ArrowLeft') { show(qIndex - 1, -1); dots.children[qIndex].focus(); }
+    });
+
+    // Swipe on touch, drag with a mouse
+    var qStartX = null, qStartY = 0, qDx = 0, qDragging = false;
+    var resetDrag = function () {
+      var q = quotes[qIndex];
+      q.style.transition = '';
+      q.style.transform = '';
+      q.style.opacity = '';
+      quotesEl.classList.remove('is-dragging');
+    };
+    quotesEl.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0) return;
+      qStartX = e.clientX; qStartY = e.clientY; qDx = 0; qDragging = false;
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (qStartX === null) return;
+      qDx = e.clientX - qStartX;
+      if (!qDragging) {
+        if (Math.abs(qDx) < 8) return;
+        if (Math.abs(e.clientY - qStartY) > Math.abs(qDx)) { qStartX = null; return; }
+        qDragging = true;
+        clearTimeout(timer);
+        quotesEl.classList.add('is-dragging');
+      }
+      var q = quotes[qIndex];
+      q.style.transition = 'none';
+      q.style.transform = 'translateX(' + qDx * 0.6 + 'px)';
+      q.style.opacity = String(Math.max(0.2, 1 - Math.abs(qDx) / 500));
+    });
+    var endDrag = function () {
+      if (qStartX === null) return;
+      qStartX = null;
+      if (!qDragging) return;
+      qDragging = false;
+      resetDrag();
+      if (Math.abs(qDx) > 60) show(qIndex + (qDx < 0 ? 1 : -1), qDx < 0 ? 1 : -1);
+      else show(qIndex, 1);
+    };
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
+    window.addEventListener('resize', fitHeight);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeight);
+    show(0, 1);
   }
 
   /* Magnetic buttons ------------------------------------------------------- */

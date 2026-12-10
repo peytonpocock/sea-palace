@@ -593,14 +593,24 @@ figure { margin: 0; }
 .words { text-align: center; }
 .words .section-index { text-align: left; }
 
-.quotes { display: grid; min-height: 3.2em; }
+.quotes {
+  display: grid;
+  align-items: start;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  transition: height 0.7s var(--ease);
+}
+.quotes.is-dragging { cursor: grabbing; }
 .quote {
   grid-area: 1 / 1;
   opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+  transform: translateX(calc(var(--dir, 1) * 60px));
+  transition: opacity 0.8s var(--ease), transform 0.9s var(--ease);
   pointer-events: none;
 }
+.quote.is-leaving { transform: translateX(calc(var(--dir, 1) * -60px)); }
 .quote.is-active { opacity: 1; transform: none; pointer-events: auto; }
 .quote blockquote {
   margin: 0 auto;
@@ -615,7 +625,7 @@ figure { margin: 0; }
 .quote blockquote::before { content: "\201C"; color: var(--lacquer); }
 .quote blockquote::after { content: "\201D"; color: var(--lacquer); }
 .quote figcaption {
-  margin-top: 34px;
+  margin-top: 30px;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.24em;
@@ -624,7 +634,7 @@ figure { margin: 0; }
 }
 .quote figcaption::before { content: "\2605\2605\2605\2605\2605"; display: block; color: var(--gold); letter-spacing: 0.3em; margin-bottom: 10px; font-size: 12px; }
 
-.quote-dots { display: flex; justify-content: center; gap: 12px; margin-top: 50px; }
+.quote-dots { display: flex; justify-content: center; gap: 12px; margin-top: 28px; }
 .quote-dots button {
   width: 34px;
   height: 18px;
