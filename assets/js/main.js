@@ -116,6 +116,46 @@
   var heroFootRight = document.querySelector('.hero-foot-item--right');
   if (heroFootRight) heroFootRight.prepend(status);
 
+  /* Snowfall in the hero, December only (London time) --------------------- */
+  // data-strength (1 to 10) sets how many flakes fall. Kept low so it stays a quiet backdrop.
+  var snow = document.querySelector('[data-snowflake-container]');
+  if (snow) {
+    if (londonDate.slice(5, 7) !== '12' || reduceMotion) {
+      snow.remove();
+    } else {
+      var strength = Math.max(1, Math.min(10, parseInt(snow.dataset.strength, 10) || 4));
+      var flakeCount = Math.round(strength * (window.innerWidth < 600 ? 3 : 6));
+      var rand = function (a, b) { return a + Math.random() * (b - a); };
+      var frag = document.createDocumentFragment();
+      for (var f = 0; f < flakeCount; f++) {
+        var depth = Math.random();                // 0 = far away, 1 = close
+        var flake = document.createElement('div');
+        flake.className = 'snowflake-el';
+        var dur = rand(26, 14) - depth * 6;       // closer flakes fall a little faster
+        flake.style.cssText = [
+          '--x:' + rand(0, 100).toFixed(2) + '%',
+          '--size:' + (6 + depth * 10).toFixed(1) + 'px',
+          '--op:' + (0.25 + depth * 0.45).toFixed(2),
+          '--blur:' + (depth < 0.35 ? 1.2 : depth > 0.85 ? 0.6 : 0).toFixed(1) + 'px',
+          '--dur:' + dur.toFixed(1) + 's',
+          '--delay:-' + rand(0, dur).toFixed(1) + 's', // start mid fall so the sky is never empty
+          '--drift:' + rand(-60, 60).toFixed(0) + 'px',
+          '--spin:' + rand(-180, 180).toFixed(0) + 'deg',
+          '--sway:' + rand(3, 6).toFixed(1) + 's'
+        ].join(';');
+        frag.appendChild(flake);
+      }
+      snow.appendChild(frag);
+      var setFall = function () { snow.style.setProperty('--fall', (snow.offsetHeight + 80) + 'px'); };
+      setFall();
+      window.addEventListener('resize', setFall);
+      // Pause when the hero is off screen
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (e) { snow.classList.toggle('snow-paused', !e[0].isIntersecting); }).observe(snow);
+      }
+    }
+  }
+
   /* Statement: split into words, light up as it scrolls through ------------ */
   var statement = document.querySelector('[data-split]');
   var words = [];

@@ -1114,3 +1114,49 @@ figure { margin: 0; }
 .dishes, .visit { position: relative; isolation: isolate; }
 .dishes > .wrap, .visit > .wrap { position: relative; z-index: 1; }
 .visit .interactive-wave-lines { color: #f1dcc0; opacity: 0.14; }
+
+/* Hero snowfall (December only) --------------------------------------------- */
+
+.snowflake-container {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 3s var(--ease) 1.2s;
+}
+.is-loaded .snowflake-container { opacity: 1; }
+
+.snowflake-el {
+  position: absolute;
+  top: -40px;
+  left: var(--x);
+  width: var(--size);
+  aspect-ratio: 1 / 1.15;
+  opacity: var(--op);
+  filter: blur(var(--blur));
+  will-change: transform;
+  animation: snow-fall var(--dur) linear var(--delay) infinite;
+}
+.snowflake-el::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24' fill='none' stroke='%23fbf6ee' stroke-width='1.3' stroke-linecap='round'%3E%3Cg id='a'%3E%3Cpath d='M0-10V10M0-6.5l-2.4-2.4M0-6.5l2.4-2.4M0 6.5l-2.4 2.4M0 6.5l2.4 2.4'/%3E%3C/g%3E%3Cuse href='%23a' transform='rotate(60)'/%3E%3Cuse href='%23a' transform='rotate(120)'/%3E%3C/svg%3E") center / contain no-repeat;
+  animation: snow-sway var(--sway) ease-in-out infinite alternate;
+}
+@keyframes snow-fall {
+  from { transform: translate3d(0, 0, 0) rotate(0deg); }
+  to { transform: translate3d(var(--drift), var(--fall, 110vh), 0) rotate(var(--spin)); }
+}
+@keyframes snow-sway {
+  from { transform: translateX(calc(var(--size) * -0.9)); }
+  to { transform: translateX(calc(var(--size) * 0.9)); }
+}
+.snow-paused .snowflake-el,
+.snow-paused .snowflake-el::before { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake-container { display: none; }
+}
