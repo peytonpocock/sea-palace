@@ -564,6 +564,12 @@ address { font-style: normal; }
 .interior-grid .frame:hover img { transform: scale(1.02); }
 figure { margin: 0; }
 
+/* Small phones: keep logo, CTA and menu button on one line */
+@media (max-width: 400px) {
+  .header-cta { padding: 9px 12px; letter-spacing: 0.1em; font-size: 11px; }
+  .brand { width: 120px; }
+}
+
 /* Nothing should ever push the page sideways */
 html, body { overflow-x: clip; }
 
@@ -585,10 +591,10 @@ html, body { overflow-x: clip; }
 .strip-hours { color: rgba(244, 237, 226, 0.72); font-size: 15px; }
 .strip-main .status + .strip-hours { margin-top: 0; }
 .strip-main > .strip-hours:nth-child(2) { margin-top: clamp(22px, 2.4vw, 32px); }
-.strip-links { display: flex; gap: 36px; padding-bottom: 6px; }
+.strip-links { display: flex; flex-direction: column; align-items: flex-end; gap: 18px; padding-bottom: 6px; }
 @media (max-width: 600px) {
   .strip-grid { grid-template-columns: 1fr; }
-  .strip-links { flex-direction: column; gap: 20px; align-items: flex-start; }
+  .strip-links { gap: 20px; align-items: flex-start; }
 }
 
 /* 06 Words ------------------------------------------------------------------ */
