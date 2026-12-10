@@ -17,6 +17,7 @@
 
   <link rel="preload" as="image" href="assets/img/hero/sky.webp">
   <link rel="preload" as="image" href="assets/img/hero/foreground.webp">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.2.3/dist/lenis.css">
   <link rel="stylesheet" href="assets/css/style.css">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
 
@@ -51,7 +52,7 @@
       <img class="brand-logo brand-logo--dark" src="assets/img/sea-palace-logo.png" alt="" width="738" height="180" aria-hidden="true">
     </a>
 
-    <nav class="main-nav" id="main-nav" aria-label="Main">
+    <nav class="main-nav" id="main-nav" aria-label="Main" data-lenis-prevent>
       <ul>
         <li class="nav-festive" data-festive-only><a href="#christmas">Christmas</a></li>
         <li><a href="#story">Story</a></li>
@@ -286,7 +287,7 @@
             <a class="visit-phone reveal" data-cursor="Call" href="tel:01736330997">01736 330997</a>
             <div class="visit-links reveal">
               <a class="link-line" data-magnetic href="tel:01736330997">Reserve a table</a>
-              <a class="link-line" href="https://www.google.com/maps/search/?api=1&amp;query=Sea+Palace+19+Quay+Street+Penzance+TR18+4BD" target="_blank" rel="noopener">Directions</a>
+              <a class="link-line" data-magnetic href="https://www.google.com/maps/search/?api=1&amp;query=Sea+Palace+19+Quay+Street+Penzance+TR18+4BD" target="_blank" rel="noopener">Directions</a>
             </div>
           </div>
           <div class="visit-hours reveal">
@@ -329,6 +330,7 @@
     </div>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.2.3/dist/lenis.min.js" defer></script>
   <script src="assets/js/main.js" defer></script>
   <script src="assets/js/wave-lines.js" defer></script>
 </body>

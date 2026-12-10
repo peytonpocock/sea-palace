@@ -15,6 +15,7 @@ python3 -m http.server 8000
 - `assets/css/style.css` all styles
 - `assets/js/main.js` interactions (hero parallax, scroll reveals, menu hover preview, reviews, live opening status, cursor)
 - `assets/js/wave-lines.js` the interactive wave lines background used behind the dishes and visit sections
+- Smooth scrolling uses Lenis 1.2.3 from jsDelivr. It is skipped for visitors who prefer reduced motion.
 - `assets/img/hero/` the three parallax layers (sky, mist and mountains, foreground mural)
 - `assets/img/food/`, `assets/img/restaurant/` photos, exported from the Figma board
 

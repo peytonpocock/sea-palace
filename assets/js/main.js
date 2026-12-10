@@ -7,6 +7,16 @@
   var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var lerp = function (a, b, t) { return a + (b - a) * t; };
 
+  /* Smooth scroll (Lenis) -------------------------------------------------- */
+  // Skipped for people who ask for reduced motion, and if the CDN fails to load.
+  var lenis = null;
+  if (window.Lenis && !reduceMotion) {
+    lenis = new window.Lenis({
+      autoRaf: true,
+      anchors: true // in page links (#menus, #visit...) glide instead of jumping
+    });
+  }
+
   /* Intro ------------------------------------------------------------------ */
   var start = function () { requestAnimationFrame(function () { doc.classList.add('is-loaded'); }); };
   var heroImg = document.querySelector('.hero-fore img');
@@ -30,11 +40,13 @@
   var closeNav = function () {
     doc.classList.remove('nav-open');
     toggle.setAttribute('aria-expanded', 'false');
+    if (lenis) lenis.start();
   };
   if (toggle) {
     toggle.addEventListener('click', function () {
       var open = doc.classList.toggle('nav-open');
       toggle.setAttribute('aria-expanded', String(open));
+      if (lenis) { if (open) lenis.stop(); else lenis.start(); }
     });
     document.querySelectorAll('#main-nav a').forEach(function (a) { a.addEventListener('click', closeNav); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeNav(); });
