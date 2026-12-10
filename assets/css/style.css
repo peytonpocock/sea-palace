@@ -970,3 +970,120 @@ figure { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   .cursor { display: none; }
 }
+
+/* Festive opening (temporary) ----------------------------------------------- */
+
+.festive {
+  background: var(--paper-2);
+  padding-block: clamp(90px, 11vw, 160px);
+  border-bottom: 1px solid var(--line);
+}
+.festive-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(40px, 7vw, 120px);
+  align-items: start;
+}
+.festive .display { font-size: clamp(46px, 5.4vw, 88px); text-wrap: balance; }
+.festive-note {
+  max-width: 40ch;
+  margin-top: 28px;
+  color: var(--ink-soft);
+  font-size: 17px;
+}
+.festive-note--accent {
+  margin-top: 18px;
+  padding-left: 18px;
+  border-left: 1px solid var(--lacquer);
+  color: var(--ink);
+}
+.festive-note strong { color: var(--lacquer); font-weight: 600; }
+.festive-call { display: inline-block; margin-top: 36px; border-bottom-color: var(--line); }
+
+.fest-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.fest-row {
+  display: grid;
+  grid-template-columns: auto minmax(24px, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+  transition: padding 0.5s var(--ease), background-color 0.5s var(--ease);
+}
+.fest-row:hover { padding-inline: 12px; background: rgba(255, 255, 255, 0.35); }
+.fest-day {
+  font-family: var(--serif);
+  font-size: clamp(20px, 1.7vw, 24px);
+  line-height: 1.2;
+}
+.fest-tag {
+  margin-left: 12px;
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--lacquer);
+  vertical-align: 0.25em;
+  white-space: nowrap;
+}
+.fest-rule {
+  height: 1px;
+  background: var(--line);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.2s var(--ease);
+}
+.fest-state {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.fest-row.is-closed .fest-day { color: var(--ink-soft); font-style: italic; }
+.fest-row.is-closed .fest-state { color: var(--lacquer); }
+.fest-row.is-past { opacity: 0.4; }
+.fest-row.is-today { background: rgba(255, 255, 255, 0.45); padding-inline: 12px; }
+.fest-row.is-today .fest-day::after {
+  content: "Today";
+  margin-left: 12px;
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  vertical-align: 0.25em;
+}
+
+/* Rules draw in one after another once the list is in view */
+.js .fest-list.is-in .fest-rule { transform: scaleX(1); }
+.no-js .fest-rule { transform: scaleX(1); }
+.fest-row:nth-child(2) .fest-rule { transition-delay: 0.06s; }
+.fest-row:nth-child(3) .fest-rule { transition-delay: 0.12s; }
+.fest-row:nth-child(4) .fest-rule { transition-delay: 0.18s; }
+.fest-row:nth-child(5) .fest-rule { transition-delay: 0.24s; }
+.fest-row:nth-child(6) .fest-rule { transition-delay: 0.30s; }
+.fest-row:nth-child(7) .fest-rule { transition-delay: 0.36s; }
+.fest-row:nth-child(8) .fest-rule { transition-delay: 0.42s; }
+.fest-row:nth-child(9) .fest-rule { transition-delay: 0.48s; }
+.fest-row:nth-child(10) .fest-rule { transition-delay: 0.54s; }
+.fest-row:nth-child(11) .fest-rule { transition-delay: 0.60s; }
+
+/* Small snowflake index mark */
+.festive .section-index > span:first-child { font-family: var(--sans); font-style: normal; font-size: 13px; }
+
+/* Once the season is over, script adds .festive-over and everything hides */
+.festive-over .festive,
+.festive-over [data-festive-only] { display: none; }
+
+@media (max-width: 980px) {
+  .festive-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .fest-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .fest-rule { display: none; }
+  .fest-tag { display: block; margin: 4px 0 0; vertical-align: baseline; }
+  .fest-row.is-today .fest-day::after { display: block; margin: 4px 0 0; }
+}

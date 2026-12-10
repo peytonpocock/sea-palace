@@ -60,12 +60,42 @@
     return h + (mm ? ':' + String(mm).padStart(2, '0') : '') + suffix;
   };
   var now = londonNow();
+
+  /* Festive opening days (temporary). Keyed by London date, YYYY-MM-DD.
+     Hours are the usual ones unless a date is marked closed. */
+  var FESTIVE = {
+    '2026-12-22': [990, 1320], '2026-12-29': [990, 1320], // extra Tuesdays
+    '2026-12-25': null, '2026-12-26': null                // Christmas Day, Boxing Day
+  };
+  var festiveSection = document.querySelector('[data-show-until]');
+  var londonDate = (function () {
+    try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(new Date()); }
+    catch (e) { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  })();
+  if (festiveSection) {
+    if (londonDate >= festiveSection.dataset.showUntil) {
+      doc.classList.add('festive-over');
+    } else {
+      festiveSection.querySelectorAll('[data-date]').forEach(function (row) {
+        if (row.dataset.date < londonDate) row.classList.add('is-past');
+        if (row.dataset.date === londonDate) row.classList.add('is-today');
+      });
+    }
+  }
+  var hoursFor = function (dateStr, day) {
+    return Object.prototype.hasOwnProperty.call(FESTIVE, dateStr) ? FESTIVE[dateStr] : HOURS[day];
+  };
+  var addDays = function (dateStr, n) {
+    var d = new Date(dateStr + 'T12:00:00Z');
+    d.setUTCDate(d.getUTCDate() + n);
+    return d.toISOString().slice(0, 10);
+  };
   var todayRow = document.querySelector('[data-hours] [data-day="' + now.day + '"]');
   if (todayRow) todayRow.classList.add('is-today');
 
   var status = document.createElement('p');
   status.className = 'status';
-  var today = HOURS[now.day];
+  var today = hoursFor(londonDate, now.day);
   var statusText;
   if (today && now.mins >= today[0] && now.mins < today[1]) {
     status.classList.add('is-open');
@@ -73,10 +103,14 @@
   } else if (today && now.mins < today[0]) {
     statusText = 'Opens today at ' + fmt(today[0]);
   } else {
-    var next = (now.day + 1) % 7;
-    while (!HOURS[next]) next = (next + 1) % 7;
     var names = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-    statusText = 'Opens ' + (next === (now.day + 1) % 7 ? 'tomorrow' : names[next]) + ' at ' + fmt(HOURS[next][0]);
+    var offset = 1, nextHours;
+    while (offset < 14) {
+      nextHours = hoursFor(addDays(londonDate, offset), (now.day + offset) % 7);
+      if (nextHours) break;
+      offset++;
+    }
+    statusText = 'Opens ' + (offset === 1 ? 'tomorrow' : names[(now.day + offset) % 7]) + ' at ' + fmt(nextHours[0]);
   }
   status.innerHTML = '<span class="status-dot" aria-hidden="true"></span>' + statusText;
   var heroFootRight = document.querySelector('.hero-foot-item--right');

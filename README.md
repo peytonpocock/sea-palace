@@ -24,4 +24,5 @@ Any static host works (Netlify, Vercel, Cloudflare Pages, GitHub Pages). Point i
 ## Notes
 
 - Menu links currently point at the menu pages on the existing Squarespace site.
-- Opening hours live in two places, the hours list in `index.html` and the `HOURS` object in `main.js` (used for the "open now" pill).
+- Opening hours live in two places, the hours list in `index.html` and the `HOURS` object in `main.js` (used for the "open now" pill). Holiday changes go in the `FESTIVE` object in `main.js`.
+- The Christmas opening section (`#christmas`) is temporary. It hides itself from 2 January 2027 (`data-show-until`), delete it after the holidays.

@@ -53,6 +53,7 @@
 
     <nav class="main-nav" id="main-nav" aria-label="Main">
       <ul>
+        <li class="nav-festive" data-festive-only><a href="#christmas">Christmas</a></li>
         <li><a href="#story">Story</a></li>
         <li><a href="#dishes">Dishes</a></li>
         <li><a href="#menus">Menus</a></li>
@@ -94,6 +95,32 @@
         <p class="hero-foot-item">5 star Cantonese, Peking<br>&amp; Szechuan Cuisine</p>
         <a class="scroll-cue" href="#story" aria-label="Scroll to our story"><span></span></a>
         <p class="hero-foot-item hero-foot-item--right">19 Quay Street<br>Open from 4:30pm, closed Tuesdays</p>
+      </div>
+    </section>
+
+    <!-- Temporary: Christmas opening days. Hides itself after 2 January 2027 (see data-show-until). Delete this section when no longer needed. -->
+    <section class="festive" id="christmas" data-show-until="2027-01-02">
+      <div class="wrap festive-grid">
+        <div class="festive-intro">
+          <div class="section-index"><span>&#10052;</span> Festive opening</div>
+          <h2 class="display reveal">Christmas <em>opening days</em></h2>
+          <p class="festive-note reveal">We are open on both Tuesdays over the holidays, and closed only on Christmas Day and Boxing Day.</p>
+          <p class="festive-note festive-note--accent reveal">On Christmas Eve and New Year's Eve our phone line opens from <strong>2pm</strong>, so please call early to place your order.</p>
+          <a class="link-line festive-call reveal" data-magnetic href="tel:01736330997">Call 01736 330997</a>
+        </div>
+        <ol class="fest-list reveal" aria-label="Christmas and New Year opening days">
+            <li class="fest-row" data-date="2026-12-22"><span class="fest-day">Tuesday 22nd December<span class="fest-tag">Extra day</span></span><span class="fest-rule" aria-hidden="true"></span><span class="fest-state">Open</span></li>
+            <li class="fest-row" data-date="2026-12-23"><span class="fest-day">Wednesday 23rd December</span><span class="fest-rule" aria-hidden="true"></span><span class="fest-state">Open</span></li>
+            <li class="fest-row" data-date="2026-12-24"><span class="fest-day">Christmas Eve<span class="fest-tag">Phone line from 2pm</span></span><span class="fest-rule" aria-hidden="true"></span><span class="fest-state">Open</span></li>
+            <li class="fest-row is-closed" data-date="2026-12-25"><span class="fest-day">Christmas Day</span><span class="fest-rule" aria-hidden="true"></span><span class="fest-state">Closed</span></li>
+            <li class="fest-row is-closed" data-date="2026-12-26"><span class="fest-day">Boxing Day</span><span class="fest-rule" aria-hidden="true"></span><span class="fest-state">Closed</span></li>
+            <li class="fest-row" data-date="2026-12-27"><span class="fest-day">Sunday 27th December</span><span class="fest-rule" aria-hidden="true"></span><span class="fest-state">Open</span></li>
+            <li class="fest-row" data-date="2026-12-28"><span class="fest-day">Monday 28th December</span><span class="fest-rule" aria-hidden="true"></span><span class="fest-state">Open</span></li>
+            <li class="fest-row" data-date="2026-12-29"><span class="fest-day">Tuesday 29th December<span class="fest-tag">Extra day</span></span><span class="fest-rule" aria-hidden="true"></span><span class="fest-state">Open</span></li>
+            <li class="fest-row" data-date="2026-12-30"><span class="fest-day">Wednesday 30th December</span><span class="fest-rule" aria-hidden="true"></span><span class="fest-state">Open</span></li>
+            <li class="fest-row" data-date="2026-12-31"><span class="fest-day">New Year's Eve<span class="fest-tag">Phone line from 2pm</span></span><span class="fest-rule" aria-hidden="true"></span><span class="fest-state">Open</span></li>
+            <li class="fest-row" data-date="2027-01-01"><span class="fest-day">New Year's Day</span><span class="fest-rule" aria-hidden="true"></span><span class="fest-state">Open</span></li>
+        </ol>
       </div>
     </section>
 
