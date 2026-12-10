@@ -231,7 +231,7 @@ address { font-style: normal; }
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  padding-top: clamp(104px, 12.5vh, 150px);
+  padding-top: clamp(96px, 10vh, 130px);
   text-align: center;
 }
 
@@ -244,20 +244,35 @@ address { font-style: normal; }
   letter-spacing: 0.3em;
   text-transform: uppercase;
   color: rgba(244, 237, 226, 0.78);
-  margin-bottom: clamp(18px, 3vh, 30px);
+  margin-bottom: clamp(10px, 1.6vh, 18px);
 }
 .hero-kicker .line { width: 36px; height: 1px; background: currentColor; }
 
 .hero-title {
   font-family: var(--serif);
   font-weight: 300;
-  font-size: clamp(54px, min(9vw, 15vh), 160px);
-  line-height: 0.92;
+  font-size: clamp(46px, min(7.4vw, 12vh), 136px);
+  line-height: 0.88;
   letter-spacing: -0.025em;
   color: #fbf6ee;
   text-shadow: 0 2px 40px rgba(20, 24, 26, 0.25);
 }
 .hero-title-row { display: block; overflow: hidden; padding-bottom: 0.06em; }
+.hero-tagline {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(24px, min(3.1vw, 5vh), 50px);
+  line-height: 1.1;
+  color: #f1dcc0;
+  margin-bottom: clamp(2px, 0.6vh, 8px);
+  text-shadow: 0 2px 30px rgba(20, 24, 26, 0.3);
+}
+.hero-tagline .hero-title-row { padding-bottom: 0.12em; }
+.hero-tagline em { font-style: italic; }
+.js .hero-tagline .hero-title-row > * { transition-delay: 0.05s; }
+.js .hero-title .hero-title-row:nth-child(1) > * { transition-delay: 0.15s; }
+.js .hero-title .hero-title-row:nth-child(2) > * { transition-delay: 0.27s; }
+
 .hero-title-row > * { display: inline-block; }
 .hero-title em { font-style: italic; color: #f1dcc0; }
 

@@ -254,7 +254,8 @@
       // Statement words light up as the paragraph passes the middle of the screen
       if (words.length) {
         var sr = statement.getBoundingClientRect();
-        var progress = (vh * 0.85 - sr.top) / (sr.height + vh * 0.35);
+        // Starts as soon as the paragraph enters the screen, fully lit by the time its top is about a quarter of the way down
+        var progress = (vh - sr.top) / (vh * 0.55 + sr.height * 0.5);
         var lit = Math.round(Math.min(1, Math.max(0, progress)) * words.length);
         for (var i = 0; i < words.length; i++) words[i].classList.toggle('is-on', i < lit);
       }
