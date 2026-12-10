@@ -1001,10 +1001,12 @@ figure { margin: 0; }
 
 /* Accolade: tiny star that spins in */
 .accolade-text::before {
-  content: "\2605";
+  content: "\2605\2605\2605\2605\2605";
   display: block;
   font-style: normal;
-  font-size: 14px;
+  font-size: 19px;
+  letter-spacing: 0.32em;
+  margin-right: -0.32em;
   color: var(--gold);
   margin-bottom: 10px;
   transform: rotate(-180deg) scale(0);
