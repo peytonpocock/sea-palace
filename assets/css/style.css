@@ -869,6 +869,7 @@ html, body { overflow-x: clip; }
   .nav-open .main-nav { clip-path: inset(0 0 0 0); }
   /* backdrop-filter would trap the fixed menu inside the header bar once it turns solid, so drop it while open */
   .nav-open .site-header { color: var(--paper); background: transparent; border-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; height: var(--header-h); }
+  .nav-closing .site-header { -webkit-backdrop-filter: none; backdrop-filter: none; }
   .nav-open .site-header .brand-logo--light { opacity: 1; }
   .nav-open .site-header .brand-logo--dark { opacity: 0; }
   .main-nav ul { flex-direction: column; gap: 10px; }

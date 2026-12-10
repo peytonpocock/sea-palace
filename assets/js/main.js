@@ -36,16 +36,26 @@
 
   /* Mobile nav ------------------------------------------------------------- */
   var toggle = document.querySelector('[data-nav-toggle]');
-  var closeNav = function () {
-    doc.classList.remove('nav-open');
-    toggle.setAttribute('aria-expanded', 'false');
-    if (lenis) lenis.start();
+  // The header's frosted blur stays off until the menu has finished sliding shut,
+  // otherwise the blur would trap the closing menu inside the header bar
+  var closingTimer;
+  var setOpen = function (open) {
+    clearTimeout(closingTimer);
+    doc.classList.toggle('nav-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    if (open) {
+      doc.classList.remove('nav-closing');
+      if (lenis) lenis.stop();
+    } else {
+      doc.classList.add('nav-closing');
+      closingTimer = setTimeout(function () { doc.classList.remove('nav-closing'); }, 850);
+      if (lenis) lenis.start();
+    }
   };
+  var closeNav = function () { if (doc.classList.contains('nav-open')) setOpen(false); };
   if (toggle) {
     toggle.addEventListener('click', function () {
-      var open = doc.classList.toggle('nav-open');
-      toggle.setAttribute('aria-expanded', String(open));
-      if (lenis) { if (open) lenis.stop(); else lenis.start(); }
+      setOpen(!doc.classList.contains('nav-open'));
     });
     document.querySelectorAll('#main-nav a').forEach(function (a) { a.addEventListener('click', closeNav); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeNav(); });
@@ -238,13 +248,17 @@
       // Hero: each layer drifts at its own speed, plus a gentle mouse sway
       mouse.cx = lerp(mouse.cx, mouse.x, 0.06);
       mouse.cy = lerp(mouse.cy, mouse.y, 0.06);
-      if (y < vh * 1.2) {
+      var heroH2 = hero ? hero.offsetHeight : vh;
+      if (y < Math.max(vh, heroH2) * 1.2) {
         heroLayers.forEach(function (layer) {
           var speed = parseFloat(layer.dataset.speed || 0);
           var m = parseFloat(layer.dataset.mouse || 0);
           var tx = -mouse.cx * m;
           var ty = y * speed - mouse.cy * m * 0.5;
           layer.style.transform = 'translate3d(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px,0)';
+          // Back layers dim a little as the hero scrolls away
+          var darken = parseFloat(layer.dataset.darken || 0);
+          if (darken) layer.style.filter = 'brightness(' + (1 - darken * Math.min(1, y / heroH2)).toFixed(3) + ')';
         });
         var title = document.querySelector('.hero-title-wrap');
         if (title) title.style.opacity = Math.max(0, 1 - y / (vh * 0.55)).toFixed(3);
