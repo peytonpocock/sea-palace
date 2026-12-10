@@ -107,12 +107,13 @@
   var status = document.createElement('p');
   status.className = 'status';
   var today = hoursFor(londonDate, now.day);
+  // Reads as "Open 4.30pm – 10pm today", or the next open day once today is done
+  var dot = function (m) { return fmt(m).replace(':', '.'); };
+  var range = function (h) { return 'Open ' + dot(h[0]) + ' \u2013 ' + dot(h[1]) + ' '; };
   var statusText;
-  if (today && now.mins >= today[0] && now.mins < today[1]) {
-    status.classList.add('is-open');
-    statusText = 'Open now, until ' + fmt(today[1]);
-  } else if (today && now.mins < today[0]) {
-    statusText = 'Opens today at ' + fmt(today[0]);
+  if (today && now.mins < today[1]) {
+    if (now.mins >= today[0]) status.classList.add('is-open');
+    statusText = range(today) + 'today';
   } else {
     var names = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
     var offset = 1, nextHours;
@@ -121,7 +122,7 @@
       if (nextHours) break;
       offset++;
     }
-    statusText = 'Opens ' + (offset === 1 ? 'tomorrow' : names[(now.day + offset) % 7]) + ' at ' + fmt(nextHours[0]);
+    statusText = range(nextHours) + (offset === 1 ? 'tomorrow' : names[(now.day + offset) % 7]);
   }
   status.innerHTML = '<span class="status-dot" aria-hidden="true"></span>' + statusText;
   var heroFootRight = document.querySelector('.hero-foot-item--right');
