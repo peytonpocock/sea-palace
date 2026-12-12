@@ -3,13 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sea Palace, Penzance | A piece of China in Cornwall</title>
-  <meta name="description" content="Sea Palace, 19 Quay Street, Penzance. 5 star Cantonese, Peking and Szechuan cuisine, voted one of the best Chinese restaurants in the South West. Eat in or takeaway, call 01736 330997.">
+  <title>Sea Palace | Chinese Restaurant &amp; Takeaway in Penzance, Cornwall</title>
+  <meta name="description" content="Chinese restaurant and takeaway on Quay Street, Penzance. 5 star Cantonese, Peking and Szechuan cuisine, open from 4:30pm, closed Tuesdays. Call 01736 330997 to book.">
+  <link rel="canonical" href="https://www.seapalacepenzance.com/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+
+  <meta property="og:type" content="restaurant">
+  <meta property="og:site_name" content="Sea Palace">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:url" content="https://www.seapalacepenzance.com/">
   <meta property="og:title" content="Sea Palace, Penzance | A piece of China in Cornwall">
-  <meta property="og:description" content="5 star Cantonese, Peking &amp; Szechuan cuisine on Quay Street, Penzance.">
-  <meta property="og:image" content="assets/img/food/banquet-table.webp">
+  <meta property="og:description" content="5 star Cantonese, Peking &amp; Szechuan cuisine on Quay Street, Penzance. Eat in or takeaway, call 01736 330997.">
+  <meta property="og:image" content="https://www.seapalacepenzance.com/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sea Palace, a piece of China in Cornwall. The painted mural from our dining room.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
   <meta name="theme-color" content="#1a1311">
-  <link rel="icon" type="image/png" href="assets/img/sea-palace-logo.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,21 +39,181 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Restaurant",
-    "name": "Sea Palace",
-    "servesCuisine": ["Cantonese", "Peking", "Szechuan", "Chinese"],
-    "telephone": "+44 1736 330997",
-    "url": "https://www.seapalacepenzance.com/",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "19 Quay Street",
-      "addressLocality": "Penzance",
-      "postalCode": "TR18 4BD",
-      "addressCountry": "GB"
-    },
-    "openingHoursSpecification": [
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Wednesday", "Thursday", "Friday", "Sunday"], "opens": "16:30", "closes": "22:00" },
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "16:30", "closes": "22:30" }
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://www.seapalacepenzance.com/#website",
+        "url": "https://www.seapalacepenzance.com/",
+        "name": "Sea Palace",
+        "inLanguage": "en-GB",
+        "publisher": {
+          "@id": "https://www.seapalacepenzance.com/#restaurant"
+        }
+      },
+      {
+        "@type": "Restaurant",
+        "@id": "https://www.seapalacepenzance.com/#restaurant",
+        "name": "Sea Palace",
+        "alternateName": "Sea Palace Chinese Restaurant",
+        "slogan": "A piece of China in Cornwall",
+        "description": "Chinese restaurant and takeaway on Quay Street, Penzance, serving 5 star Cantonese, Peking and Szechuan cuisine. Voted one of the best Chinese restaurants in the South West.",
+        "url": "https://www.seapalacepenzance.com/",
+        "telephone": "+44 1736 330997",
+        "image": [
+          "https://www.seapalacepenzance.com/assets/img/og-image.jpg",
+          "https://www.seapalacepenzance.com/assets/img/restaurant/dining-room.webp",
+          "https://www.seapalacepenzance.com/assets/img/food/family-feast.webp"
+        ],
+        "logo": "https://www.seapalacepenzance.com/assets/img/icons/icon-512.png",
+        "servesCuisine": [
+          "Chinese",
+          "Cantonese",
+          "Peking",
+          "Szechuan"
+        ],
+        "priceRange": "££",
+        "currenciesAccepted": "GBP",
+        "acceptsReservations": "True",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "19 Quay Street",
+          "addressLocality": "Penzance",
+          "addressRegion": "Cornwall",
+          "postalCode": "TR18 4BD",
+          "addressCountry": "GB"
+        },
+        "hasMap": "https://www.google.com/maps/search/?api=1&query=Sea+Palace+19+Quay+Street+Penzance+TR18+4BD",
+        "areaServed": [
+          "Penzance",
+          "Newlyn",
+          "Mousehole",
+          "St Ives",
+          "West Cornwall"
+        ],
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Sunday"
+            ],
+            "opens": "16:30",
+            "closes": "22:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Saturday",
+            "opens": "16:30",
+            "closes": "22:30"
+          }
+        ],
+        "hasMenu": [
+          {
+            "@type": "Menu",
+            "name": "Restaurant menu",
+            "url": "https://www.seapalacepenzance.com/menu.html"
+          },
+          {
+            "@type": "Menu",
+            "name": "Takeaway menu",
+            "url": "https://www.seapalacepenzance.com/takeaway-menu.html"
+          },
+          {
+            "@type": "Menu",
+            "name": "Chinese menu",
+            "url": "https://www.seapalacepenzance.com/chinese-menu.html"
+          },
+          {
+            "@type": "Menu",
+            "name": "Gluten free menu",
+            "url": "https://www.seapalacepenzance.com/gluten-free-menu.html"
+          }
+        ],
+        "potentialAction": {
+          "@type": "ReserveAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "tel:+441736330997"
+          },
+          "result": {
+            "@type": "FoodEstablishmentReservation",
+            "name": "Table booking"
+          }
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.seapalacepenzance.com/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What are your opening hours?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We open at 4:30pm every day except Tuesday, when we are closed. We close at 10pm on Monday, Wednesday, Thursday, Friday and Sunday, and at 10:30pm on Saturday."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I book a table?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Call us on 01736 330997. For bookings a few days ahead you can also message us on Facebook, but for today or tomorrow please phone so we see it in time."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you do takeaway or delivery?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes to takeaway, call 01736 330997 to order and collect from 19 Quay Street. We don't offer delivery at the moment. Please order by phone rather than Facebook Messenger, as we don't get notified of new messages."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you have gluten free options?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, we have a gluten free menu of dishes we can cook with gluten free ingredients. Please ask for gluten free when you order. Our kitchen also handles gluten, so we can't guarantee any dish is entirely free from traces."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can you cater for vegetarians and vegans?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. We have a full vegetarian section with starters and main courses, and many of these dishes can be made vegan. Just let us know when you order."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can you host large groups and parties?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, our tables can accommodate larger groups for birthdays, work parties and family get togethers. Call 01736 330997 to arrange it, and ask about our set meals for two or more."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there parking nearby?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We don't have our own car park, but there is street parking close by on and around Quay Street, and several public car parks a short walk away."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why can't I get through on the phone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Our line can be very busy, especially on Saturday nights and big days like Christmas Eve. Please keep trying, we will answer as soon as we can."
+            }
+          }
+        ]
+      }
     ]
   }
   </script>
@@ -317,11 +492,56 @@
       </div>
     </section>
 
-    <!-- 08 Visit -->
+    <!-- 08 FAQ -->
+    <section class="faq" id="faq">
+      <div class="wrap faq-grid">
+        <div class="faq-intro">
+          <div class="section-index"><span>08</span> Good to know</div>
+          <h2 class="display reveal">Questions, <em>answered</em></h2>
+          <p class="faq-note reveal">Anything else, just call us on <a href="tel:01736330997">01736 330997</a>.</p>
+        </div>
+        <div class="faq-list reveal">
+          <details class="faq-item">
+            <summary><h3>What are your opening hours?</h3><span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-a"><p>We open at 4:30pm every day except Tuesday, when we are closed. We close at 10pm on Monday, Wednesday, Thursday, Friday and Sunday, and at 10:30pm on Saturday.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><h3>How do I book a table?</h3><span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-a"><p>Call us on <a href="tel:01736330997">01736 330997</a>. For bookings a few days ahead you can also message us on Facebook, but for today or tomorrow please phone so we see it in time.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><h3>Do you do takeaway or delivery?</h3><span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-a"><p>Yes to takeaway, call <a href="tel:01736330997">01736 330997</a> to order and collect from 19 Quay Street. Have a look at our <a href="takeaway-menu.html">takeaway menu</a> first. We don&#8217;t offer delivery at the moment. Please order by phone rather than Facebook Messenger, as we don&#8217;t get notified of new messages.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><h3>Do you have gluten free options?</h3><span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-a"><p>Yes, our <a href="gluten-free-menu.html">gluten free menu</a> lists the dishes we can cook with gluten free ingredients. Please ask for gluten free when you order. Our kitchen also handles gluten, so we can&#8217;t guarantee any dish is entirely free from traces.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><h3>Can you cater for vegetarians and vegans?</h3><span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-a"><p>Yes. Our <a href="menu.html#vegetarian">restaurant menu</a> has a full vegetarian section with starters and main courses, and many of these dishes can be made vegan. Just let us know when you order.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><h3>Can you host large groups and parties?</h3><span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-a"><p>Yes, our tables can accommodate larger groups for birthdays, work parties and family get togethers. Call <a href="tel:01736330997">01736 330997</a> to arrange it, and ask about our <a href="menu.html#set-meals">set meals</a> for two or more.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><h3>Is there parking nearby?</h3><span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-a"><p>We don&#8217;t have our own car park, but there is street parking close by on and around Quay Street, and several public car parks a short walk away.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><h3>Why can&#8217;t I get through on the phone?</h3><span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-a"><p>Our line can be very busy, especially on Saturday nights and big days like Christmas Eve. Please keep trying, we will answer as soon as we can.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 Visit -->
     <section class="visit" id="visit">
       <div class="interactive-wave-lines" data-wave-lines-init aria-hidden="true"></div>
       <div class="wrap">
-        <div class="section-index section-index--light"><span>08</span> Visit</div>
+        <div class="section-index section-index--light"><span>09</span> Visit</div>
         <div class="visit-grid">
           <div class="visit-main">
             <h2 class="display reveal">Come and <em>find us</em></h2>
@@ -359,7 +579,7 @@
         <nav class="footer-nav" aria-label="Footer">
           <a href="menu.html">Menus</a>
           <a href="takeaway-menu.html">Takeaway</a>
-          <a href="https://www.seapalacepenzance.com/faq">FAQ</a>
+          <a href="index.html#faq">FAQ</a>
         </nav>
       </div>
       <p class="footer-word" aria-hidden="true">Sea Palace</p>

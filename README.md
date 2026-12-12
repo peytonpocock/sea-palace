@@ -25,7 +25,15 @@ Any static host works (Netlify, Vercel, Cloudflare Pages, GitHub Pages). Point i
 
 ## Notes
 
-- Menu links currently point at the menu pages on the existing Squarespace site.
 - Opening hours live in two places, the hours list in `index.html` and the `HOURS` object in `main.js` (used for the "open now" pill). Holiday changes go in the `FESTIVE` object in `main.js`.
 - The Christmas opening section (`#christmas`) is temporary. It hides itself from 2 January 2027 (`data-show-until`), delete it after the holidays.
 - Hero snowfall only runs in December (London time). Change `data-strength` (1 to 10) on `[data-snowflake-container]` in `index.html` for more or fewer flakes.
+
+## SEO and sharing
+
+- Canonical URLs, Open Graph and schema.org data assume the site is served at `https://www.seapalacepenzance.com/`. Change `SITE` in the menu generator and the URLs in `index.html`, `sitemap.xml`, `robots.txt` and `llms.txt` if the domain changes.
+- `index.html` carries Restaurant, WebSite and FAQPage JSON-LD. The FAQPage answers mirror the visible FAQ section (`#faq`), keep the two in step.
+- Each menu page carries Menu JSON-LD built from the same data as the page, with every dish and price.
+- Favicons: `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `assets/img/icons/`, `site.webmanifest`. The share image is `assets/img/og-image.jpg` (1200 x 630).
+- `llms.txt` is a plain summary of the restaurant for AI assistants and answer engines.
+- If hours change, update the hours list, `HOURS` in `main.js`, the JSON-LD `openingHoursSpecification`, the FAQ answer and `llms.txt`.

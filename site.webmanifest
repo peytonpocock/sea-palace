@@ -1,0 +1,14 @@
+{
+  "name": "Sea Palace, Penzance",
+  "short_name": "Sea Palace",
+  "description": "Chinese restaurant and takeaway on Quay Street, Penzance.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f4ede2",
+  "theme_color": "#1a1311",
+  "icons": [
+    { "src": "/assets/img/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/img/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/img/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
