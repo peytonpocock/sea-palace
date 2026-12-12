@@ -1590,9 +1590,11 @@ html, body { overflow-x: clip; }
 }
 .dish-code + .dish-name { min-width: 0; }
 .dish-row:has(.dish-code) .dish-desc { padding-left: 46px; }
+/* Tags sit on the first line's baseline, so on a wrapped name they line up
+   with the dotted leader and price rather than centring on the whole name. */
 .dish-tag {
   flex: none;
-  align-self: center;
+  align-self: baseline;
   padding: 2px 7px;
   border: 1px solid var(--lacquer);
   border-radius: 999px;
